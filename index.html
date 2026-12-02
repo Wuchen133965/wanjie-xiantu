@@ -785,7 +785,7 @@ const UP = {
   taiji: { n: '太极引', ic: '极', max: 6, w: 1, evo: '两仪灭', d: ['在近处布下小漩涡，把妖物拉向阵心再引爆', '漩涡稍大，阵心能布得更远', '牵引更强，爆裂伤害提高', '漩涡范围扩大，布阵更快', '【质变 · 两仪灭】漩涡爆裂后，阵心再次引爆，重创聚在一起的妖物', '阵域与阵心扩大，两次爆裂的伤害提升'] },
   bell: { n: '金钟罩', ic: '钟', max: 6, w: 1, evo: '金钟长鸣', d: ['每 14 秒凝一层金钟，抵挡一次伤害，破盾时震退贴身妖物', '凝聚更快，破盾波及稍远', '震击更强，护盾冷却缩短', '可储存两层金钟，破盾震击更远', '【质变 · 金钟长鸣】每 5 秒响起钟声，震伤并短暂定住附近妖物', '每 7 秒凝一层，钟声传得更远'] },
   chain: { n: '紫电锁链', ic: '电', max: 6, w: 1, evo: '雷狱', d: ['紫电击中近敌，可传向旁边 1 个目标', '最多连击 3 个目标，传导距离增加', '最多连击 4 个目标，出手更快', '最多连击 5 个目标，雷击更强', '【质变 · 雷狱】最多连击 7 个目标，在末端引爆一次', '最多连击 9 个目标，末端雷爆扩大'] },
-  tide: { n: '横扫千军', ic: '潮', max: 6, w: 1, evo: '分潮剑诀', d: ['从身前推出一道短剑潮，扫过前方一小片敌人', '剑潮向两侧张开，推得更远', '伤害提升，出手更快', '剑潮更宽、更远', '【质变 · 分潮剑诀】剑潮分作左右两路，向前交错扫出', '三路剑潮向前展开，覆盖更宽的扇面'] },
+  tide: { n: '横扫千军', ic: '潮', max: 6, w: 1, evo: '分潮剑诀', d: ['从身前推出一道短剑潮，最多扫中 3 个敌人', '剑潮更宽更远，最多扫中 5 个敌人', '出手更快，最多扫中 8 个敌人', '剑潮再扩展，最多扫中 12 个敌人', '【质变 · 分潮剑诀】分出左右两路剑潮，合计可扫中 17 个敌人', '三路剑潮展开更宽的扇面，合计可扫中 24 个敌人'] },
   aura: { n: '金光罡气', ic: '罡', max: 6, w: 1, evo: '金光万丈', d: ['贴身的一圈罡气持续灼伤靠近的妖物', '罡气向外扩展，灼伤提升', '罡气更宽，灼伤加深', '罡气继续向外扩展', '【质变 · 金光万丈】周期性向罡气外缘推出金色冲击波', '灼伤更强，冲击波推得更远'] },
   power: { n: '灵力', ic: '灵', max: 5, d: '所有伤害 +12%' },
   mind: { n: '神识', ic: '识', max: 5, d: '功法冷却 -7%' },
@@ -1208,18 +1208,26 @@ function updateWeapons(dt) {
     cd.tide = [0, 5.8, 5.5, 5.1, 4.8, 4.5, 4.1][L] * cm;
     if (ts.length) {
       const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), lanes = L >= 6 ? 3 : L >= 5 ? 2 : 1;
+      const maxHits = [0, 3, 5, 8, 12, 17, 24][L];
       const hit = []; // A cast sweeps each enemy once, including where lanes overlap.
       sfx('qi'); shake(.08 + .025 * L); P.atkT = .3;
       for (let k = 0; k < lanes; k++) {
         const a = aim + (k - (lanes - 1) / 2) * .46;
-        G.tides.push({ x: P.x, z: P.z, a, d: 0, reach, w: 0, maxWidth: 2.4 + 1.15 * L, dmg: dmgOf(5 + 9 * L), hit });
+        G.tides.push({ x: P.x, z: P.z, a, d: 0, reach, w: 0, maxWidth: 2.4 + 1.15 * L, dmg: dmgOf(5 + 9 * L), hit, maxHits });
       }
     } else cd.tide = .4;
   }
   for (let i = G.tides.length - 1; i >= 0; i--) {
     const q = G.tides[i], sa = Math.sin(q.a), ca = Math.cos(q.a), mv = Math.min(q.reach - q.d, 20 * dt);
     q.x += sa * mv; q.z += ca * mv; q.d += mv; q.w = (.35 + .65 * q.d / q.reach) * q.maxWidth;
-    for (const e of G.enemies) { if (e.dead || q.hit.indexOf(e) >= 0) continue; const dx = e.x - q.x, dz = e.z - q.z; if (Math.abs(dx * sa + dz * ca) < .65 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) { q.hit.push(e); hurt(e, q.dmg, 12, e.x - sa, e.z - ca); } }
+    for (const e of G.enemies) {
+      if (q.hit.length >= q.maxHits) break;
+      if (e.dead || q.hit.includes(e)) continue;
+      const dx = e.x - q.x, dz = e.z - q.z;
+      if (Math.abs(dx * sa + dz * ca) < .65 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) {
+        q.hit.push(e); hurt(e, q.dmg, 12, e.x - sa, e.z - ca);
+      }
+    }
     for (let k = 0; k < 6; k++) { const o = rnd(-.5, .5) * q.w; pt(q.x + ca * o, rnd(.6, 1.6), q.z - sa * o, -sa * 8, rnd(0, 1), -ca * 8, .35, .7, R() < .6 ? 0x9ff3ff : 0xffffff, 0, 1); }
     if (q.d >= q.reach) G.tides.splice(i, 1);
   }
