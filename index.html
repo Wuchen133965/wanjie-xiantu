@@ -861,80 +861,290 @@ function updateDecor(px, pz) {
 const hero = new THREE.Group(); scene.add(hero);
 const heroParts = {};
 (function buildHero() {
-  const OL = outlineMat(.028);
-  const add = (geo, mat, parent, ol) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; (parent || hero).add(m); if (ol !== false) m.add(new THREE.Mesh(geo, OL)); return m; };
-  const mWhite = toon({ color: 0xf4f8ff, rim: .5 }), mBlue = toon({ color: 0x2f62c9, rim: .7 }), mDeep = toon({ color: 0x1b2f6e }), mSkin = toon({ color: 0xffdcc2, rim: .3 }), mHair = toon({ color: 0x14141f, rim: .8 }), mGold = toon({ color: 0xf2c555, emissive: 0x4a3508 }), mJade = toon({ color: 0x6ff0d0, emissive: 0x1a6a58 });
-  const body = new THREE.Group(); hero.add(body); heroParts.body = body;
-  const lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 20);
-  heroParts.robe = add(lathe([[0, 1.3], [.2, 1.3], [.3, 1.2], [.31, .95], [.26, .72], [.34, .5], [.5, .22], [.62, .02], [.5, .02], [0, .02]]), mWhite, body);
-  const coatG = new THREE.LatheGeometry([[.23, 1.32], [.34, 1.2], [.35, .95], [.3, .72], [.39, .5], [.56, .24], [.7, .1]].map(p => new THREE.Vector2(p[0], p[1])), 16, .55, TAU - 1.1);
-  const coat = add(coatG, toon({ color: 0x2f62c9, side: THREE.DoubleSide, rim: .7 }), body, false); heroParts.coat = coat;
-  const hem = add(Tor(.66, .03), mGold, body, false); hem.rotation.x = PI / 2; hem.position.y = .1;
-  add(Tor(.285, .055), mDeep, body).rotation.x = PI / 2; body.children[body.children.length - 1].position.y = .74;
-  const pend = add(Oct(.07), mJade, body, false); pend.position.set(.16, .52, .33); pend.scale.set(.8, 1.5, .5); heroParts.pend = pend;
-  const knot = add(Box(.1, .34, .04), mDeep, body, false); knot.position.set(-.05, .58, .32);
-  add(Tor(.2, .045), mBlue, body).rotation.x = PI / 2; body.children[body.children.length - 1].position.y = 1.3;
-  // head
-  const head = new THREE.Group(); head.position.y = 1.55; body.add(head); heroParts.head = head;
-  add(Sph(.27, 18, 14), mSkin, head);
-  const hair = add(new THREE.SphereGeometry(.292, 18, 12, 0, TAU, 0, PI * .47), mHair, head); hair.rotation.x = -.5;
-  const back = add(Sph(.27, 12, 10), mHair, head); back.scale.set(1, 1.05, .8); back.position.set(0, -.02, -.1);
-  add(Sph(.12, 10, 8), mHair, head).position.set(0, .31, -.05);
-  const crown = add(Cyl(.07, .09, .1, 8), mGold, head, false); crown.position.set(0, .3, -.05);
-  const pin = add(Cyl(.018, .018, .44, 5), mJade, head, false); pin.rotation.z = PI / 2; pin.position.set(0, .31, -.05);
-  const tail = new THREE.Group(); tail.position.set(0, .05, -.24); head.add(tail); heroParts.tail = tail;
-  const tg = Cone(.14, .95, 8); tg.translate(0, -.47, 0); add(tg, mHair, tail).scale.set(1, 1, .6);
-  for (const sx of [-1, 1]) { const e = add(Sph(.035, 6, 6), mHair, head, false); e.position.set(sx * .1, .02, .245); e.scale.set(1, 1.5, .5); const b = add(Box(.1, .018, .02), mHair, head, false); b.position.set(sx * .1, .1, .25); b.rotation.z = -sx * .2; }
-  const fr = add(Sph(.1, 8, 6), mHair, head, false); fr.scale.set(.5, 1.5, .5); fr.position.set(.24, -.02, .1); const fl = add(Sph(.1, 8, 6), mHair, head, false); fl.scale.set(.5, 1.5, .5); fl.position.set(-.24, -.02, .1);
-  // ribbons
-  heroParts.rib = [];
-  for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * .06, .3, -.12); head.add(g); const bg = Box(.05, .012, .8); bg.translate(0, 0, -.4); add(bg, toon({ color: 0xe9f6ff, emissive: 0x335a88 }), g, false); heroParts.rib.push(g); }
-  // arms with wide sleeves
-  heroParts.arms = [];
-  for (const sx of [-1, 1]) {
-    const g = new THREE.Group(); g.position.set(sx * .3, 1.2, 0); body.add(g);
-    const sg = new THREE.CylinderGeometry(.09, .2, .62, 10, 1, true); sg.translate(0, -.3, 0);
-    add(sg, toon({ color: 0xf4f8ff, side: THREE.DoubleSide }), g); const cuff = add(Tor(.2, .028), mBlue, g, false); cuff.rotation.x = PI / 2; cuff.position.y = -.61;
-    add(Sph(.065, 8, 6), mSkin, g, false).position.set(0, -.62, 0);
-    g.rotation.z = sx * .22; heroParts.arms.push(g);
+  const ink = 0x24343c, hair = 0x2d313e, hairLight = 0x4e5563, jade = 0x72aaa0;
+  const pine = 0x315e61, deep = 0x39545c, ivory = 0xd6d4bd, brass = 0xbba176;
+  const russet = 0xa04437, red = 0xc26559, skin = 0xd59e82;
+  const batches = new Map();
+
+  // Cloth, hair and skin use a soft painted key light. The silver ridge remains legible in bloom.
+  function paintedMaterial(map) {
+    return new THREE.ShaderMaterial({
+      side: THREE.DoubleSide, vertexColors: !map,
+      uniforms: map ? { paint: { value: map } } : {},
+      vertexShader: `
+        varying vec3 normalView, eye, pigment;
+        varying vec2 paintUV;
+        void main() {
+          vec4 p = modelViewMatrix * vec4(position, 1.0);
+          eye = -p.xyz; normalView = normalMatrix * normal;
+          ${map ? 'paintUV = uv;' : 'pigment = color;'}
+          gl_Position = projectionMatrix * p;
+        }`,
+      fragmentShader: `
+        varying vec3 normalView, eye, pigment;
+        varying vec2 paintUV;
+        ${map ? 'uniform sampler2D paint;' : ''}
+        void main() {
+          vec3 n = normalize(normalView) * (gl_FrontFacing ? 1.0 : -1.0);
+          float light = smoothstep(-0.55, 0.8, dot(n, normalize(vec3(-0.48,0.66,0.70))));
+          float rim = smoothstep(0.02, 0.28, abs(dot(n, normalize(eye))));
+          vec3 base = ${map ? 'texture2D(paint, paintUV).rgb' : 'pigment'};
+          vec3 tone = base * mix(vec3(0.70,0.78,0.82),vec3(1.02,1.00,0.94), light);
+          gl_FragColor = vec4(min(tone * mix(0.88,1.0,rim),vec3(0.88)), 1.0);
+        }`
+    });
   }
-  // back sword
-  const sw = new THREE.Group(); sw.position.set(0, 1.0, -.3); sw.rotation.set(0, 0, .65); body.add(sw);
-  add(Box(.09, 1.15, .05), mDeep, sw); const gd = add(Box(.26, .05, .08), mGold, sw, false); gd.position.y = .6; const hl = add(Cyl(.03, .03, .28, 6), mBlue, sw, false); hl.position.y = .76;
-  const tas = add(Sph(.04, 6, 6), toon({ color: 0xe5484d }), sw, false); tas.position.y = .92;
-  // --- 细节 ---
-  const mEye = new THREE.MeshBasicMaterial({ color: 0xffffff }), mRed = toon({ color: 0xe5484d }), mScarf = toon({ color: 0xcfeeff, emissive: 0x2a5a88, side: THREE.DoubleSide });
-  heroParts.scarf = [];
-  for (const sx of [-1, 1]) {
-    const hi = add(Sph(.013, 6, 6), mEye, head, false); hi.position.set(sx * .1 + .014, .05, .262);
-    const bl = add(Sph(.04, 8, 6), toon({ color: 0xffb0a8 }), head, false); bl.position.set(sx * .16, -.07, .2); bl.scale.set(1, .5, .4);
-    const lock = add(Cone(.045, .44, 6), mHair, head, false); lock.position.set(sx * .235, -.18, .08); lock.rotation.x = PI;
-    const sp = add(Sph(.14, 12, 8), mBlue, body); sp.position.set(sx * .31, 1.25, 0); sp.scale.set(1.15, .6, 1.1);
-    const spt = add(Tor(.15, .018), mGold, body, false); spt.position.set(sx * .31, 1.22, 0); spt.rotation.x = PI / 2; spt.scale.set(1.15, 1.1, 1);
-    const sh = add(Sph(.1, 8, 6), mDeep, body); sh.position.set(sx * .14, .05, .12); sh.scale.set(1, .6, 1.7);
-    const col = add(Box(.07, .36, .03), mBlue, body, false); col.position.set(sx * .075, 1.12, .295); col.rotation.set(-.12, 0, sx * .42);
-    const sc = new THREE.Group(); sc.position.set(sx * .2, 1.28, -.16); body.add(sc); const sg2 = Box(.11, .014, 1.25); sg2.translate(0, 0, -.62); add(sg2, mScarf, sc, false); heroParts.scarf.push(sc);
+  const silk = paintedMaterial(null);
+  function joint(parent, x=0, y=0, z=0) {
+    const g = new THREE.Group(); g.position.set(x,y,z); parent.add(g); return g;
   }
-  const mouth = add(Box(.05, .012, .01), mRed, head, false); mouth.position.set(0, -.11, .262);
-  const jewel = add(Oct(.04), mJade, head, false); jewel.position.set(0, .31, .06);
-  const buckle = add(Box(.12, .1, .04), mGold, body, false); buckle.position.set(0, .74, .32);
-  const bj = add(Oct(.03), mJade, body, false); bj.position.set(0, .74, .35);
-  for (const k of [0, 1]) { const ts = add(Box(.025, .3, .02), mRed, body, false); ts.position.set(.2 + k * .05, .5 - k * .04, .3); }
-  const h1 = add(Tor(.5, .022), mBlue, body, false); h1.rotation.x = PI / 2; h1.position.y = .24;
-  const h2 = add(Tor(.355, .018), mGold, body, false); h2.rotation.x = PI / 2; h2.position.y = .5;
-  const t2 = new THREE.Group(); t2.position.set(0, -.9, 0); heroParts.tail.add(t2); const tg2 = Cone(.07, .5, 6); tg2.translate(0, -.25, 0); add(tg2, mHair, t2).scale.set(1, 1, .6); heroParts.tail2 = t2;
-  const hs = new THREE.Group(); hs.position.set(0, -.66, 0); hs.rotation.x = .25; heroParts.arms[1].add(hs); heroParts.blade = hs;
-  const bm = new THREE.Mesh(GEO.sword, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); bm.scale.setScalar(.95); bm.position.z = .3; hs.add(bm);
-  hero.scale.setScalar(1.12);
+  function piece(node, geo, color, position, rotation, scale) {
+    if (!batches.has(node)) batches.set(node, []);
+    batches.get(node).push(part(geo, color, position, rotation, scale, {g:[.90,1]}));
+  }
+  function oval(node, color, position, scale, rotation) {
+    piece(node, Sph(1,12,8), color, position, rotation, scale);
+  }
+  function grid(rows, cols, sample) {
+    const pos=[], uv=[], triangles=[];
+    for (let r=0;r<rows;r++) for (let c=0;c<=cols;c++) {
+      const u=c/cols, v=r/(rows-1), p=sample(r,u,v);
+      pos.push(p[0],p[1],p[2]); uv.push(u,p[3]===undefined?v:p[3]);
+      if (r+1<rows && c<cols) {
+        const a=r*(cols+1)+c,b=a+cols+1; triangles.push(a,a+1,b,a+1,b+1,b);
+      }
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    g.setIndex(triangles); g.computeVertexNormals(); return g;
+  }
+  // Horizontal cross sections from hem to neckline. The last value raises the front of the hem.
+  function loft(rings, slices=18, start=-PI, end=PI, folds=0) {
+    return grid(rings.length,slices,(row,u)=>{
+      const [y,rx,rz,x=0,z=0,cut=0]=rings[row], a=start+(end-start)*u;
+      const pleat=1+folds*Math.cos(8*a+.25);
+      return [x+rx*Math.sin(a)*pleat,y+cut*Math.cos(a),z+rz*Math.cos(a)*pleat];
+    });
+  }
+  // A slightly creased strip following the cloth or a lock of hair.
+  function strip(rails) {
+    return grid(rails.length,2,(i,u)=>{
+      const [x,y,z,width,rise=0]=rails[i];
+      return [x+(u-.5)*width,y,z+(1-Math.abs(2*u-1))*rise];
+    });
+  }
+  // Sewn motifs lie just above the cloth; their width follows the curve through each turn.
+  function stitch(node, color, points, width) {
+    const curve = new THREE.CatmullRomCurve3(points.map(p => V(...p)));
+    const shape = grid(points.length * 3, 1, (_,u,t) => {
+      const pt = curve.getPoint(t), tangent = curve.getTangent(t);
+      const w = (u-.5)*width*(.45+.55*Math.sin(PI*t));
+      const len = Math.hypot(tangent.x,tangent.y) || 1;
+      return [pt.x-w*tangent.y/len,pt.y+w*tangent.x/len,pt.z];
+    });
+    piece(node,shape,color);
+  }
+  const body=heroParts.body=joint(hero);
+  const head=heroParts.head=joint(body,0,1.91,.015);
+  const addBody=(geo,color)=>piece(body,geo,color);
+
+  // The visible front split exposes the boots and cream inner layers when stepping.
+  addBody(loft([[.31,.34,.22,0,0,.09],[.58,.33,.22],[.96,.205,.15]],22,-PI,PI,.055),0x9baca0);
+  addBody(strip([[-.055,.91,.172,.014],[-.083,.69,.223,.026],[-.117,.46,.228,.039],[-.132,.378,.219,.025]]),0x708e87);
+  for (const s of [-1,1]) {
+    stitch(body,0xb3beb0,[[s*.17,.455,.211],[s*.12,.49,.235],[s*.08,.49,.241],[s*.062,.463,.245],[s*.09,.456,.244],[s*.10,.474,.243]],.012);
+  }
+  const outer=[[.30,.48,.36,0,-.055,.18],[.54,.415,.31,0,-.035,.09],[.86,.285,.21],[1.02,.237,.179]];
+  addBody(loft(outer,26,.62,TAU-.52,.045),deep);
+  addBody(loft([outer[0],[.33,.477,.358,0,-.055,.18]],26,.62,TAU-.52,.045),brass);
+  addBody(loft([[.41,.452,.337,0,-.049,.145],[.445,.446,.333,0,-.045,.135]],26,.62,TAU-.52,.045),pine);
+  addBody(loft([[.93,.237,.165],[1.13,.255,.18],[1.42,.337,.216],[1.55,.325,.201],[1.64,.135,.116]]),pine);
+  // A narrow inner collar surrounds the neck; the two lapels continue down to the sash.
+  addBody(loft([[1.55,.138,.122],[1.628,.134,.113],[1.655,.119,.104]],20),0x97a99e);
+  const innerShirt=[[1.343,.008,.229],[1.397,.065,.235],[1.47,.122,.230],[1.555,.145,.205],[1.62,.099,.151],[1.645,.089,.118]];
+  addBody(grid(innerShirt.length,8,(r,u)=>{
+    const [y,half,z]=innerShirt[r], x=u*2-1;
+    return [x*half,y,z-.031*x*x];
+  }),0xa8b8a7);
+  // Folded crossing lapels: one continuous diagonal passes over the other.
+  addBody(strip([[-.116,1.626,.081,.075,.008],[-.17,1.55,.17,.10,.015],[-.11,1.46,.219,.112,.012],[.025,1.34,.228,.122,.009],[.161,1.205,.173,.108,.005],[.207,1.105,.121,.071,.004],[.227,1.047,.095,.040,.002]]),ivory);
+  addBody(strip([[.12,1.627,.078,.075,.008],[.165,1.55,.17,.09,.012],[.09,1.46,.216,.10,.01],[-.035,1.385,.23,.085,.006]]),0xa8b8a3);
+  addBody(strip([[-.190,1.569,.151,.03],[-.173,1.468,.214,.032],[-.045,1.338,.237,.032],[.105,1.198,.184,.032],[.166,1.102,.149,.027],[.205,1.048,.118,.016]]),deep);
+  addBody(loft([[.944,.25,.184],[1.005,.253,.191],[1.065,.25,.179]]),russet);
+  addBody(loft([[1.02,.254,.193],[1.052,.253,.186]]),red);
+  addBody(loft([[.935,.248,.183],[.954,.251,.188]]),brass);
+  oval(body,brass,[.067,.993,.19],[.068,.052,.018]);
+  oval(body,jade,[.067,.995,.209],[.044,.035,.011]);
+  // A short shoulder cape falls to a shallow point at the back.
+  function mantle(trim) {
+    return grid(trim ? 2 : 5,24,(row,u)=>{
+      const a=PI*(.42+1.16*u), drop=.16*Math.pow(Math.sin(PI*u),3);
+      const shape=[[1.41-drop,.385,.246],[1.44-drop,.38,.24],[1.51-drop*.5,.352,.24],[1.57,.283,.195],[1.632,.146,.144]];
+      const [y,x,z]=shape[row];
+      return [x*Math.sin(a),y,z*Math.cos(a)-.013-(trim ? .004 : 0)];
+    });
+  }
+  addBody(mantle(false),0x558783);
+  addBody(mantle(true),0xc2aa7c);
+  stitch(body,0xa5b3a0,[[-.23,1.465,-.222],[-.16,1.427,-.238],[-.09,1.436,-.25],[-.05,1.472,-.253],[-.087,1.477,-.251],[-.113,1.454,-.248]],.017);
+  const pend=heroParts.pend=joint(body,.195,.955,.148);
+  piece(pend,strip([[0,0,0,.031],[.01,-.14,.032,.024]]),red);
+  piece(pend,Tor(.046,.013),0x96b69e,[.01,-.177,.032]);
+  piece(pend,strip([[.01,-.214,.032,.031],[.022,-.33,.038,.015]]),russet);
+
+  heroParts.legs=[];
+  for (const s of [-1,1]) {
+    const leg=joint(body,s*.122,.84,0); heroParts.legs.push(leg);
+    piece(leg,loft([[-.55,.096,.10,0,.02],[-.40,.115,.13,0,.02],[-.15,.12,.135],[0,.103,.112]],12),ink);
+    piece(leg,loft([[-.765,.09,.095,0,.04],[-.68,.080,.09,0,.018],[-.46,.105,.101,0,.018]],12),0x343c3e);
+    piece(leg,loft([[-.53,.102,.104,0,.018],[-.492,.106,.103,0,.018]],12),0x778276);
+    oval(leg,ink,[0,-.744,.071],[.108,.077,.187]);
+    oval(leg,0x837760,[0,-.794,.081],[.108,.023,.183]);
+  }
+  // Waxed black scabbard, capped in brass and strapped diagonally across the back.
+  const scabbard=joint(body,0,1.15,-.29); scabbard.rotation.set(-.12,0,-.57);
+  piece(scabbard,loft([[-.67,.029,.02],[-.59,.058,.036],[.54,.059,.037]],8),ink);
+  for (const y of [-.60,-.11,.29,.53]) piece(scabbard,Cyl(.061,.061,.035,8),brass,[0,y,0],null,[1,1,.65]);
+
+  // A tapered cheek and chin carry the painted face. UV height follows the real profile.
+  const faceRows=[[-.248,.022,.033,0,.063],[-.22,.082,.092,0,.051],[-.155,.156,.140,0,.03],[-.113,.193,.166,0,.018],[-.065,.215,.185,0,.012],[.03,.232,.202],[.122,.23,.207],[.215,.20,.187],[.28,.13,.134],[.313,.015,.028]];
+  const faceGeo=grid(faceRows.length,44,(row,u)=>{
+    const [y,rx,rz,x=0,z=0]=faceRows[row], angle=(u-.5)*TAU;
+    const nose = .048*Math.exp(-((angle/.18)**2)-(((y+.078)/.089)**2));
+    return [x+rx*Math.sin(angle),y,z+rz*Math.cos(angle)+nose,(y+.248)/.561];
+  });
+  const faceMap=canvasTex(512,384,c=>{
+    const base=c.createLinearGradient(0,0,0,384);base.addColorStop(0,'#bc8974');base.addColorStop(.40,'#dfb595');base.addColorStop(.70,'#e6bb9b');base.addColorStop(1,'#c18c77');
+    c.fillStyle=base;c.fillRect(0,0,512,384);c.lineCap='round';
+    for(const side of [-1,1]){
+      c.save();c.translate(256,0);c.scale(side,1);
+      const blush=c.createRadialGradient(52,249,0,52,249,34);blush.addColorStop(0,'rgba(193,98,83,.26)');blush.addColorStop(1,'rgba(193,98,83,0)');c.fillStyle=blush;c.fillRect(15,208,77,82);
+      c.fillStyle='#403437';c.beginPath();c.moveTo(14,176);c.quadraticCurveTo(34,156,62,162);c.quadraticCurveTo(49,167,25,174);c.quadraticCurveTo(18,178,14,176);c.fill();
+      c.fillStyle='#f4ded0';c.beginPath();c.moveTo(13,204);c.quadraticCurveTo(31,183,58,196);c.quadraticCurveTo(39,217,14,206);c.fill();
+      c.fillStyle='#514238';c.beginPath();c.ellipse(36,199,8,9,.04,0,TAU);c.fill();
+      c.fillStyle='#292829';c.beginPath();c.arc(36,198,4,0,TAU);c.fill();
+      c.fillStyle='#f6debb';c.beginPath();c.arc(33,194,2,0,TAU);c.fill();
+      c.strokeStyle='#382e32';c.lineWidth=4.6;c.beginPath();c.moveTo(14,204);c.quadraticCurveTo(33,183,59,195);c.lineTo(64,190);c.stroke();
+      c.strokeStyle='#986c60';c.lineWidth=1.6;c.beginPath();c.moveTo(49,206);c.quadraticCurveTo(56,204,59,201);c.stroke();
+      c.restore();
+    }
+    c.strokeStyle='#bf8976';c.lineWidth=1.6;c.beginPath();c.moveTo(254,230);c.quadraticCurveTo(253,242,250,247);c.quadraticCurveTo(253,251,256,250);c.stroke();
+    c.save();c.translate(0,23);
+    c.fillStyle='#985e5a';c.beginPath();c.moveTo(240,276);c.quadraticCurveTo(250,271,256,274);c.quadraticCurveTo(263,271,272,274);c.quadraticCurveTo(259,280,240,276);c.fill();
+    c.strokeStyle='#f2c5ad';c.lineWidth=2.5;c.beginPath();c.moveTo(249,282);c.quadraticCurveTo(256,285,264,280);c.stroke();c.restore();
+  });
+  const face=new THREE.Mesh(faceGeo,paintedMaterial(faceMap));head.add(face);face.castShadow=true;
+  oval(body,skin,[0,1.65,.008],[.104,.165,.105]);
+  for (const s of [-1,1]) oval(head,skin,[s*.22,-.017,.005],[.043,.069,.038]);
+
+  // A swept hairline flows into the bun. Shaped locks follow the skull rather than radiating as rods.
+  const cap=grid(12,32,(_,u,v)=>{
+    const a=(u-.5)*TAU;
+    const hairline=1.77-.50*Math.cos(a)+.10*Math.sin(2*a+.4);
+    const theta=.025+(1-v)*hairline;
+    return [.262*Math.sin(theta)*Math.sin(a),.067+.294*Math.cos(theta),-.006+.263*Math.sin(theta)*Math.cos(a)];
+  });
+  piece(head,cap,hair);
+  for(const s of [-1,1]){
+    piece(head,loft([[-.235,.009,.014,s*.202,.105],[-.12,.045,.040,s*.218,.12],[.053,.052,.045,s*.211,.124],[.198,.070,.052,s*.15,.115],[.285,.046,.058,s*.073,.076]],10),hair);
+    piece(head,strip([[s*.050,.298,.099,.035,.005],[s*.13,.246,.157,.047,.01],[s*.18,.157,.172,.043,.006],[s*.205,.062,.163,.012,.006]]),hairLight);
+  }
+  piece(head,loft([[.062,.009,.012,-.132,.200],[.126,.054,.033,-.110,.182],[.222,.101,.044,-.048,.154],[.283,.100,.052,.031,.100],[.303,.050,.043,.085,.049]],12),hair);
+  for (const s of [-1,1]) {
+    stitch(head,hairLight,[[s*.022,.342,-.087],[s*.09,.31,-.147],[s*.145,.254,-.17],[s*.171,.192,-.174]],.018);
+  }
+  oval(head,hair,[.018,.305,-.10],[.125,.135,.113],[-.35,0,.14]);
+  piece(head,loft([[.292,.113,.097,.018,-.096],[.335,.105,.092,.018,-.104]],14),brass);
+  piece(head,Cyl(.016,.016,.42,8),brass,[.006,.343,-.081],[.03,0,1.45]);
+  oval(head,jade,[.215,.318,-.082],[.038,.032,.032]);
+  const tail=heroParts.tail=joint(head,.016,.292,-.177);
+  piece(tail,loft([[-.43,.098,.068,.071,-.201],[-.26,.124,.083,.061,-.175],[-.105,.112,.100,.021,-.105],[0,.071,.067]],14),hair);
+  const tail2=heroParts.tail2=joint(tail,.071,-.42,-.201);
+  piece(tail2,loft([[-.59,.009,.013,-.156,-.192],[-.46,.051,.044,-.137,-.087],[-.25,.093,.068,-.065,-.025],[0,.102,.073]],14),hair);
+  stitch(tail,0x4d5360,[[.008,-.031,-.098],[.045,-.14,-.217],[.057,-.26,-.259],[.073,-.40,-.267]],.028);
+  stitch(tail2,0x464b56,[[0,-.02,-.072],[-.03,-.15,-.083],[-.088,-.33,-.106],[-.145,-.51,-.16]],.018);
+  heroParts.rib=[];heroParts.scarf=[];
+  for(const s of [-1,1]){
+    const tie=joint(head,s*.055,.298,-.177);heroParts.rib.push(tie);
+    piece(tie,strip([[0,0,0,.04],[s*.065,-.10,-.12,.056],[s*.12,-.22,-.25,.050],[s*.18,-.36,-.31,.011]]),s>0?red:russet);
+    const train=joint(body,s*.205,1.03,-.106);heroParts.scarf.push(train);
+    piece(train,strip([[0,0,0,.072],[s*.06,-.20,-.12,.108],[s*.113,-.38,-.27,.122],[s*.12,-.54,-.36,.092],[s*.19,-.59,-.48,.011]]),s>0?russet:jade);
+  }
+  // Split shoulder mantle and wide, shaped sleeves are carried by the arm joints.
+  heroParts.arms=[];
+  for(const s of [-1,1]){
+    const arm=joint(body,s*.305,1.51,.01); arm.rotation.z=s*.18; heroParts.arms.push(arm);
+    piece(arm,loft([[-.52,.143,.145,0,.056],[-.39,.133,.141,0,.031],[-.23,.12,.122],[-.09,.133,.133],[.035,.105,.113]],14),pine);
+    piece(arm,loft([[-.527,.146,.148,0,.056],[-.479,.143,.146,0,.05]],14),ivory);
+    piece(arm,loft([[-.468,.143,.146,0,.048],[-.452,.141,.144,0,.047]],14),brass);
+    // The mantle splits at the shoulder and drapes lower on the outside of the upper arm.
+    function shoulder(trim) {
+      return grid(trim ? 2 : 5,20,(row,u)=>{
+        const a=(u-.5)*TAU, outside=(1+s*Math.sin(a))*.5;
+        const edge=-.035-.135*outside+.016*Math.cos(3*a);
+        const rings=[[edge,.165,.171],[edge+.017,.165,.172],[-.015,.168,.174],[.061,.122,.142],[.086,.060,.080]];
+        const [y,x,z]=rings[row];
+        return [x*Math.sin(a)+s*.019,y,z*Math.cos(a)+(trim ? .002 : 0)];
+      });
+    }
+    piece(arm,shoulder(false),jade);
+    piece(arm,shoulder(true),brass);
+    stitch(arm,ivory,[[s*.105,-.095,.13],[s*.073,-.062,.165],[s*.016,-.057,.176],[-s*.019,-.029,.175],[s*.015,-.021,.178],[s*.033,-.037,.177]],.017);
+    stitch(arm,0x61948d,[[s*.089,-.23,.102],[s*.048,-.271,.139],[s*.062,-.338,.157],[s*.015,-.399,.175]],.022);
+    // Clenched hand, cuff lining and thumb.
+    oval(arm,deep,[0,-.526,.057],[.097,.056,.095]);
+    oval(arm,skin,[0,-.577,.061],[.067,.085,.070]);
+    oval(arm,skin,[-s*.051,-.563,.086],[.037,.057,.034]);
+  }
+  const blade=heroParts.blade=joint(heroParts.arms[1],.012,-.592,.079);
+  blade.rotation.set(.29,0,-.46);
+  piece(blade,Cyl(.030,.028,.27,10),ink);
+  for(const y of [-.096,-.03,.036,.102]) piece(blade,Cyl(.033,.033,.017,10),brass,[0,y,0]);
+  oval(blade,brass,[0,-.153,0],[.051,.039,.047]);
+  piece(blade,loft([[.135,.070,.039],[.168,.172,.048],[.214,.120,.038],[.236,.061,.026]],8),brass);
+  oval(blade,jade,[0,.185,.039],[.042,.033,.014]);
+  // Diamond cross section: the two differently polished faces meet at a real central ridge.
+  for(const side of [-1,1]) {
+    for(const front of [-1,1]) {
+      const edge=grid(4,1,(row,u)=>{
+        const [y,width,depth]=[[.212,.052,.027],[.305,.076,.033],[1.10,.047,.022],[1.42,.002,.001]][row];
+        return [side*u*width,y,front*(1-u)*depth];
+      });
+      piece(blade,edge,(side*front>0)?0xcbdcca:0x839a9f);
+    }
+  }
+  for (const [node,parts] of batches) {
+    const mesh=new THREE.Mesh(merge(parts),silk);mesh.castShadow=true;node.add(mesh);
+  }
+  // The dash echo only needs the silhouette. Its pooled mesh omits seams, texture and ornaments.
+  hero.updateMatrixWorld(true);
+  const silhouette=[];
+  function echo(node, shape) {
+    const g=part(shape,0xffffff);g.applyMatrix4(node.matrixWorld);silhouette.push(g);
+  }
+  echo(body,loft([[.29,.48,.30,0,0,.16],[1.01,.23,.16],[1.48,.33,.21],[1.65,.12,.11]],10));
+  echo(head,loft([[-.24,.07,.07],[-.07,.22,.18],[.17,.24,.21],[.32,.14,.13],[.39,.06,.06]],10));
+  echo(tail,loft([[-.43,.10,.06,.07,-.20],[-.21,.12,.08,.05,-.16],[0,.07,.07]],7));
+  echo(tail2,loft([[-.57,.01,.01,-.15,-.19],[-.28,.08,.06,-.07,-.04],[0,.10,.07]],7));
+  for(const arm of heroParts.arms) echo(arm,loft([[-.59,.08,.08,0,.06],[-.48,.14,.14,0,.05],[0,.15,.15]],8));
+  for(const leg of heroParts.legs) echo(leg,loft([[-.80,.09,.14,0,.07],[-.52,.10,.10],[0,.11,.10]],8));
+  echo(blade,loft([[.12,.13,.035],[.22,.07,.028],[1.42,.003,.002]],4));
+  heroParts.echo=merge(silhouette);
+  hero.scale.setScalar(1.13);
 })();
 const heroCircle = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), addMat(TX.rune, 0x5fe9ff, .55)); heroCircle.scale.setScalar(3); scene.add(heroCircle);
 const auraDisc = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), addMat(TX.rune, 0xffc45a, .5)); auraDisc.visible = false; scene.add(auraDisc);
 const auraEdge = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), addMat(TX.ring, 0xffa23a, .5)); auraEdge.visible = false; scene.add(auraEdge);
 const heroGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.glow, color: 0x58d8ff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .35, fog: false })); heroGlow.scale.setScalar(5); scene.add(heroGlow);
 const ghosts = [];
-for (let i = 0; i < 6; i++) { const g = new THREE.Group(); const mat = new THREE.MeshBasicMaterial({ color: 0x66e6ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }); const r = new THREE.Mesh(heroParts.robe.geometry, mat); const h = new THREE.Mesh(Sph(.28, 10, 8), mat); h.position.y = 1.55; g.add(r, h); g.visible = false; scene.add(g); ghosts.push({ g, mat, t: 1 }); }
+for (let i = 0; i < 6; i++) {
+  const mat = new THREE.MeshBasicMaterial({color:0x79bcae,transparent:true,opacity:0,blending:THREE.NormalBlending,depthWrite:false,fog:false});
+  const g = new THREE.Mesh(heroParts.echo, mat); g.visible = false; g.scale.copy(hero.scale);
+  scene.add(g); ghosts.push({g,mat,t:1});
+}
 let ghostI = 0;
-function spawnGhost(x, z, ry) { const o = ghosts[ghostI]; ghostI = (ghostI + 1) % ghosts.length; o.g.position.set(x, 0, z); o.g.rotation.y = ry; o.g.visible = true; o.t = 0; }
+function spawnGhost(x, z, ry) { const o = ghosts[ghostI]; ghostI = (ghostI + 1) % ghosts.length; o.g.position.set(x, .09, z); o.g.rotation.set(.34, ry, 0, 'YXZ'); o.g.visible = true; o.t = 0; }
 
 /* ---------- boss mesh factory ---------- */
 function makeBossMesh() {
@@ -1025,7 +1235,7 @@ function updateFxPools(dt) {
   for (const o of flashes) { if (!o.s.visible) continue; o.t += dt; const k = o.t / o.dur; if (k >= 1) { o.s.visible = false; continue; } o.s.scale.setScalar(o.size * (.5 + k * .7)); o.s.material.opacity = (1 - k); }
   for (const o of bolts) { if (!o.g.visible) continue; o.t += dt; const k = o.t / o.dur; if (k >= 1) { o.g.visible = false; continue; } o.mat.opacity = (1 - k) * (R() < .25 ? .3 : 1); }
   for (const o of slashes) { if (!o.m.visible) continue; o.t += dt; const k = o.t / o.dur; if (k >= 1) { o.m.visible = false; continue; } o.m.material.opacity = 1 - k; }
-  for (const o of ghosts) { if (!o.g.visible) continue; o.t += dt * 3.2; if (o.t >= 1) { o.g.visible = false; continue; } o.mat.opacity = .55 * (1 - o.t); }
+  for (const o of ghosts) { if (!o.g.visible) continue; o.t += dt * 3.2; if (o.t >= 1) { o.g.visible = false; continue; } o.mat.opacity = .26 * (1 - o.t); }
   fxLight.intensity *= Math.exp(-9 * dt);
   updateParticles(dt); updateHitFx(dt);
 }
@@ -1131,14 +1341,30 @@ function fallbackSprite(kind) {
       c.beginPath(); c.moveTo(x - 1, y - 2); c.lineTo(x, y); c.lineTo(x + 2, y - 3); c.stroke();
     }
     c.fillStyle = '#244644'; c.beginPath(); c.ellipse(49, 51, 4, 2, -.2, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'hero') {
-    shape('#123448', [32,26, 48,29, 54,59, 37,65, 15,57, 27,34]);
-    shape('#79dfdf', [30,27, 40,39, 35,60, 21,54]);
-    shape('#f5ecce', [42,28, 37,42, 32,32, 35,26]);
-    shape('#99eff6', [43,46, 62,15, 61,28, 47,49]);
-    dot(36,21,10,'#202d41'); dot(36,22,7,'#f1caac'); dot(34,10,5,'#192637');
-    shape('#213348', [25,22, 27,14, 38,11, 46,18, 43,23, 39,18, 30,19]);
-    shape('#dfbb70', [25,44, 45,42, 45,47, 25,50]);
+  } else if (kind === 'hero' || kind === 'hero-back') {
+    const back = kind === 'hero-back';
+    shape('#152e34',[29,26,42,25,47,32,43,43,52,58,42,60,35,52,30,62,16,58,26,40]);
+    shape('#285653',[29,37,36,41,30,54,20,59,24,49]);
+    shape('#366b62',[40,37,43,42,49,55,43,56,36,45]);
+    shape('#b59b60',[28,32,30,33,23,54,20,56]);
+    shape('#5d9c86',[27,24,40,24,51,31,47,38,36,34,28,38,20,35]);
+    shape('#37665c',[28,28,33,32,27,39,17,45,22,34]);
+    if (back) {
+      shape('#2e5954',[29,24,40,24,43,32,31,36,25,32]);
+    } else {
+      shape('#eee2c8',[29,25,35,26,41,24,39,31,33,38]);
+      shape('#2e6059',[41,26,45,30,36,40,31,40]);
+    }
+    shape('#ab4839',[26,39,43,37,44,42,27,44]);
+    shape('#cf5b45',[28,42,32,42,25,49,19,51]);
+    dot(39,40,2,'#dcbd79');
+    shape('#1a292d',[29,12,37,8,44,12,45,20,40,26,30,25,25,20]);
+    if (!back) {
+      shape('#e9c3a3',[32,15,40,13,44,16,44,20,41,24,36,26,31,22]);
+      shape('#233238',[27,19,28,12,34,9,42,11,45,15,40,15,38,13,34,19,33,23,30,21]);
+      c.fillStyle='#35403c'; c.fillRect(40,17,3,1.5);
+    } else { shape('#314344',[29,12,36,9,42,12,39,14,33,15,28,20]); }
+    dot(31,9,4.7,'#182b30'); c.fillStyle='#bfa46d'; c.fillRect(26,9,8,2);
   } else {
     const color = {imp:'#ac83e5', bat:'#b77cc5', wolf:'#97b6be', wisp:'#69cacf', golem:'#b79b75', boss:'#ce526c'}[kind] || '#ba8bd9';
     if (kind === 'bat') shape(color,[1,17, 21,24, 36,40, 51,24, 71,17, 63,43, 49,39, 38,54, 26,41, 10,45]);
@@ -1155,6 +1381,52 @@ function fallbackSprite(kind) {
   }
   fallbackSprites.set(kind, canvas);
   return canvas;
+}
+
+function drawFallbackHero(ctx, px, pz, pixelsPerUnit) {
+  if (G.state === 'dead') return;
+  const face = P ? P.face : .45, facingX = Math.sin(face), facingZ = Math.cos(face);
+  const back = facingZ < -.42, dash = P && P.dashT > 0;
+  const t = P ? G.t : 0;
+  const stride = P && P.moving ? Math.sin(t * 12) : 0;
+  const attack = P && P.atkT > 0, progress = attack ? clamp(1 - P.atkT / (P.atkDur || .25), 0, 1) : 0;
+  const extension = Math.sin(progress * Math.PI), scale = Math.max(2.95, 37 / pixelsPerUnit) / 72;
+  ctx.save(); ctx.translate(px,pz); ctx.scale(facingX < -.1 ? -scale : scale,scale);
+  ctx.fillStyle='rgba(5,19,22,.56)'; ctx.beginPath(); ctx.ellipse(0,0,15,4,0,0,Math.PI*2); ctx.fill();
+  ctx.translate(-36,-61 - Math.abs(stride)*2);
+  if (dash) { ctx.translate(36,51); ctx.rotate(.16); ctx.translate(-36,-51); }
+  const stroke = (color,width,x0,y0,x1,y1) => {
+    ctx.strokeStyle=color; ctx.lineWidth=width; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
+  };
+  for (const side of [-1,1]) {
+    const x=34+side*5, step=stride*side;
+    stroke('#172429',5,x,52,x+step*4,61+step*3);
+    stroke('#b3a077',1.5,x+step*4-1,60+step*3,x+step*4+2,60+step*3);
+  }
+  // The ponytail has its own silhouette and lags behind the moving shoulder.
+  const sway = (dash ? 8 : 0) + (P && P.moving ? 4 + stride*3 : Math.sin(t*2)*1.5);
+  ctx.fillStyle='#132529'; ctx.strokeStyle='#68817a'; ctx.lineWidth=1.35; ctx.beginPath();
+  ctx.moveTo(31,9); ctx.bezierCurveTo(11,2,20-sway,28,8-sway,39);
+  ctx.quadraticCurveTo(25-sway,34,22-sway*.5,19); ctx.quadraticCurveTo(23,11,31,13);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.drawImage(fallbackSprite(back ? 'hero-back':'hero'),0,0);
+  const side = P && P.atkSide < 0 ? -1 : 1;
+  const aim = Math.atan2(facingZ*.68,Math.abs(facingX)+.2);
+  const angle = attack ? aim+side*(progress*2.45-1.28) : (back ? -1.24 : -.93)+stride*.08;
+  const gripX = 47 + extension*8, gripY = 37 + (back ? -3 : 2) + stride;
+  stroke('#223d3b',7,42,30,gripX-2,gripY);
+  stroke('#bbad7c',2,gripX-5,gripY-1,gripX-3,gripY+1);
+  ctx.save(); ctx.translate(gripX,gripY); ctx.rotate(angle);
+  if (attack && extension > .3) {
+    ctx.strokeStyle='rgba(174,237,215,.48)'; ctx.lineWidth=2; ctx.beginPath();
+    ctx.arc(0,0,27,-side*.55,0,side<0); ctx.stroke();
+  }
+  stroke('#1b2e31',4,-6,0,3,0);
+  ctx.fillStyle='#a6c6c4'; ctx.strokeStyle='#293d40'; ctx.lineWidth=1.3;
+  ctx.beginPath();ctx.moveTo(3,-2);ctx.lineTo(27,-1.6);ctx.lineTo(35,0);ctx.lineTo(27,1.7);ctx.lineTo(3,2);ctx.closePath();ctx.fill();ctx.stroke();
+  stroke('#fff7df',1.7,4,-.7,32,-.25);stroke('#d1b47a',2.8,3,-5,3,5);
+  ctx.fillStyle='#e9c4a3';ctx.beginPath();ctx.arc(-1,0,2.5,0,Math.PI*2);ctx.fill();
+  ctx.restore(); ctx.restore();
 }
 
 function drawFallback2D(ctx, now) {
@@ -1222,7 +1494,7 @@ function drawFallback2D(ctx, now) {
       for (let i=0;i<n;i++) { const a=G.orbA+i*2*Math.PI/n; sword(px+Math.cos(a)*r,pz+Math.sin(a)*r,-a,1.45,'#ffe398'); }
     }
   }
-  ctx.drawImage(fallbackSprite('hero'), px-1.08, pz-1.48, 2.16, 2.16);
+  drawFallbackHero(ctx, px, pz, u);
   for (const s of G.swords) sword(s.x,s.z,s.a,1.4,'#c7ffff');
   for (const r of G.rains) if (r.t >= 0) { const dz = (1-Math.min(1,r.t/.2))*3; sword(r.x,r.z-dz,0,r.big?2.5:1.05,'#9affc2'); }
   for (const f of G.fires) if (f.t >= 0) { const k=Math.min(1,f.t/f.dur); circle(f.x0+(f.x1-f.x0)*k,f.z0+(f.z1-f.z0)*k,.35,'#ffc06b','#ff6a3e'); }
@@ -1331,7 +1603,8 @@ function resetGame() {
   $('pickupHint').hidden = true;
   G.enemies.forEach(e => { if (e.mesh) scene.remove(e.mesh); }); G.picks.forEach(p => scene.remove(p.mesh));
   Object.assign(G, { t: 0, kills: 0, enemies: [], swords: [], bullets: [], gems: [], picks: [], fires: [], teles: [], nums: [], pending: [], shake: 0, hitStop: 0, orbA: 0, boss: null, spawnAcc: 0, eliteT: 40, bossT: 120, batT: 32, bossN: 0, wave: 1, deadT: 0, ambT: 0, kickX: 0, kickZ: 0, fovK: 0, ab: 0, hsCd: 0, qis: [], forms: [], rains: [], vorts: [], tides: [], later: [], pools: [], rwT: 0, combo: 0, comboT: 0 });
-  P = { x: 0, z: 0, vx: 0, vz: 0, face: 0, hp: 120, maxHp: 120, level: 1, xp: 0, inv: 0, hurtT: 0, dashT: 0, dashCd: 0, ddx: 0, ddz: 1, dmgMul: 1, trib: null, w: { sword: 1 }, cd: { sword: .12, thunder: 0, fire: 0, frost: 0, aura: 0, qi: 0, array: 0, taiji: 0, bell: 0, chain: 0, tide: 0, ringB: 2, auraB: 1.5, bellB: 2 }, swN: 0, shield: 0, atkT: 0, runPh: 0, lean: 0, ghostT: 0, moving: false };
+  P = { x: 0, z: 0, vx: 0, vz: 0, face: 0, hp: 120, maxHp: 120, level: 1, xp: 0, inv: 0, hurtT: 0, dashT: 0, dashCd: 0, ddx: 0, ddz: 1, dmgMul: 1, trib: null, w: { sword: 1 }, cd: { sword: .12, thunder: 0, fire: 0, frost: 0, aura: 0, qi: 0, array: 0, taiji: 0, bell: 0, chain: 0, tide: 0, ringB: 2, auraB: 1.5, bellB: 2 }, swN: 0, shield: 0, ghostT: 0, moving: false,
+    atkT: 0, atkDur: .22, atkSide: -1, poseFace: 0, poseYaw: 0, runPh: 0, stride: 0, lean: 0 };
   rings.forEach(o => o.m.visible = false); fireSpr.forEach(s => s.visible = false); qiMesh.concat(formMesh, taijiMesh).forEach(m => m.visible = false); chunks.length = 0; streaks.length = 0;
   $('boss').style.display = 'none';
 }
@@ -1519,6 +1792,12 @@ function die() {
     '</div><dl class="result-arts"><dt>所修功法</dt><dd>' + names + '</dd></dl>';
 }
 const fmtT = t => String(t / 60 | 0).padStart(2, '0') + ':' + String(t % 60 | 0).padStart(2, '0');
+function startSwordPose(duration, aim) {
+  if (P.atkT > 0) return;
+  P.atkT = P.atkDur = duration;
+  P.atkSide = -P.atkSide;
+  if (!P.moving && P.dashT <= 0) P.poseFace = aim;
+}
 function updatePlayer(dt) {
   let mx = G.input.x, mz = G.input.z;
   if (!G.bot) { mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x; mz = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0) + joy.z; }
@@ -1531,6 +1810,15 @@ function updatePlayer(dt) {
   if (P.dashT > 0) { P.dashT -= dt; P.vx = P.ddx * 36; P.vz = P.ddz * 36; if ((P.ghostT -= dt) <= 0) { P.ghostT = .028; spawnGhost(P.x, P.z, P.face); } pt(P.x + rnd(-.3, .3), rnd(.3, 1.6), P.z + rnd(-.3, .3), 0, 0, 0, .4, .6, 0x7fe9ff, 0, 0); }
   else { P.vx = mx * sp; P.vz = mz * sp; }
   P.x += P.vx * dt; P.z += P.vz * dt;
+  // The two renderers sample the same pose clock. Pauses and hit-stop hold the pose.
+  P.atkT = Math.max(0, P.atkT - dt);
+  if (P.moving || P.dashT > 0) P.poseFace = P.face;
+  const turn = P.poseFace - P.poseYaw;
+  P.poseYaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-dt * 18));
+  const running = P.moving && P.dashT <= 0 ? Math.min(1, ml) : 0;
+  P.stride = lerp(P.stride, running, 1 - Math.exp(-dt * 14));
+  P.runPh = (P.runPh + dt * (5 + sp) * P.stride) % TAU;
+  P.lean = lerp(P.lean, P.dashT > 0 ? 1 : 0, 1 - Math.exp(-dt * (P.dashT > 0 ? 32 : 14)));
   const rg = .7 * lv('regen'); if (rg && P.hp < P.maxHp) P.hp = Math.min(P.maxHp, P.hp + rg * dt);
 }
 
@@ -1586,7 +1874,7 @@ function updateWeapons(dt) {
       const damage = dmgOf([0, 18, 22, 32, 42, 54, 70][L]);
       const ts = nearest(cnt, range);
       if (ts.length) {
-        sfx('sword'); P.atkT = .22;
+        sfx('sword'); startSwordPose(.22, Math.atan2(ts[0].x - P.x, ts[0].z - P.z));
         if (L === 6 && ++P.swN >= 2) {
           P.swN = 0;
           sfx('qi'); tone(740, .16, 'triangle', .065, 1320); tone(1110, .19, 'sine', .045, 1760, .045);
@@ -1761,7 +2049,7 @@ function updateWeapons(dt) {
     const range = [0, 6.2, 8, 13, 18, 24, 28][L];
     cd.qi = [0, 1.68, 1.5, 1.38, 1.2, 1.04, .89][L] * cm; const ts = nearest(1, range);
     if (ts.length) {
-      const base = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), cnt = [0, 1, 1, 2, 2, 3, 8][L]; sfx('qi'); P.atkT = .25;
+      const base = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), cnt = [0, 1, 1, 2, 2, 3, 8][L]; sfx('qi'); startSwordPose(.25, base);
       const sharedHits = cnt >= 3 ? new Set() : null;
       const color = L === 6 ? 0xffdf91 : 0x9ff3ff, speed = L === 6 ? 32 : L === 5 ? 28 : 25;
       const width = [0, 1.65, 2.6, 4.6, 6, 8, 9.2][L], damage = dmgOf([0, 18, 24, 36, 52, 79, 108][L]);
@@ -1850,7 +2138,7 @@ function updateWeapons(dt) {
       const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), lanes = L === 6 ? 3 : 1;
       const maxHits = [0, 3, 6, 12, 22, 45, 75][L];
       const hit = []; // A cast sweeps each enemy once, including where lanes overlap.
-      sfx('qi'); shake(.08 + .025 * L); P.atkT = .3;
+      sfx('qi'); shake(.08 + .025 * L); startSwordPose(.3, aim);
       for (let k = 0; k < lanes; k++) {
         const a = aim + (k - (lanes - 1) / 2) * .52;
         G.tides.push({ x: P.x, z: P.z, a, d: 0, reach, rank: L, w: 0, maxWidth: [0, 3.55, 5.6, 9.2, 12.5, 17, 20.5][L],
@@ -2108,6 +2396,80 @@ function updateHud() {
     setW('bossbar', fraction); setTxt('bossvalue', Math.ceil(100 * fraction) + '%');
   }
 }
+// A short strip follows the outside edge of the sword. Its vertices come from the hand pose.
+const swordTrail = (() => {
+  const samples = 8, positions = new Float32Array(samples * 6), colors = [], indices = [];
+  for (let i = 0; i < samples; i++) {
+    const k = (i + 1) / samples;
+    colors.push(.36 + .10 * k, .55 + .12 * k, .49 + .10 * k, .52 + .20 * k, .64 + .14 * k, .55 + .12 * k);
+    const n = i * 2;
+    if (i) indices.push(n - 2, n - 1, n + 1, n - 2, n + 1, n);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(indices); geo.setDrawRange(0, 0);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors:true, side:THREE.DoubleSide, transparent:true, depthWrite:false }));
+  mesh.visible = false; mesh.frustumCulled = false; scene.add(mesh);
+  let count = 0, last = -1, previousSide = 0;
+  return function updateSwordTrail(phase) {
+    if (!hero.visible || P.atkT <= 0 || P.lean > .55 || previousSide !== P.atkSide || G.t < last) {
+      count = 0; last = -1; mesh.visible = false; previousSide = P.atkSide;
+    }
+    if (!hero.visible || P.atkT <= 0 || P.lean > .55) return;
+    if (phase >= .13 && phase <= .80 && (last < 0 || G.t - last >= .012)) {
+      const blade = heroParts.blade;
+      blade.updateWorldMatrix(true, false);
+      positions.copyWithin(0, 6);
+      _v1.set(0, 1.22, 0).applyMatrix4(blade.matrixWorld).toArray(positions, positions.length - 6);
+      _v1.set(0, 1.40, 0).applyMatrix4(blade.matrixWorld).toArray(positions, positions.length - 3);
+      count = Math.min(samples, count + 1);
+      geo.setDrawRange((samples - count) * 6, Math.max(0, count - 1) * 6);
+      geo.attributes.position.needsUpdate = true; last = G.t;
+    }
+    mesh.visible = count > 1;
+    mesh.material.opacity = .30 * clamp((1 - phase) / .22, 0, 1);
+  };
+})();
+function poseHero() {
+  const t = G.t, run = P.stride, dash = P.lean;
+  const breath = Math.sin(t * 2.65), beat = Math.sin(P.runPh), swing = beat * run;
+  const h = heroParts, right = h.arms[1], left = h.arms[0];
+  const phase = P.atkT > 0 ? 1 - P.atkT / P.atkDur : 0;
+  const ease = THREE.MathUtils.smoothstep;
+  const strike = ease(phase, 0, .22) * (1 - ease(phase, .72, 1)) * (1 - dash);
+  const arc = (1 - 2 * ease(phase, .17, .72)) * P.atkSide;
+  const recoil = Math.max(0, (P.hurtT - .48) / .22);
+  hero.rotation.y = P.poseYaw;
+  h.body.position.set(.027 * swing, 0, 0);
+  h.body.rotation.set(.14 * run + .49 * dash - .15 * recoil, -.085 * swing + .34 * arc * strike, .045 * swing - .06 * recoil);
+  h.head.rotation.set(-.08 * run - .24 * dash + .035 * breath, .065 * swing - .18 * arc * strike, -.032 * swing);
+  for (let i = 0; i < 2; i++) {
+    const side = i ? 1 : -1, flutter = Math.sin(t * 5.6 + i * 1.6);
+    if (h.legs) h.legs[i].rotation.set(-side * (.69 * swing + .33 * dash) - .10 * run, 0, side * (.03 + .045 * dash));
+    h.rib[i].rotation.set(-.30 + .30 * run + .48 * dash + flutter * .08, -side * (.18 + .04 * breath) + swing * .08, 0);
+    h.scarf[i].rotation.set(-.20 + .45 * run + .48 * dash + flutter * .10, -side * .18 + .11 * swing, 0);
+  }
+  left.rotation.set(-.28 - .64 * swing + .42 * dash - .45 * strike + .045 * breath, -.17 - .22 * strike, -.22 - .12 * dash);
+  right.rotation.set(lerp(-.22 + .64 * swing + .51 * dash - .04 * breath, -.90 - .24 * arc, strike),
+    lerp(.14, .12 + .91 * arc, strike), lerp(.26 + .11 * dash, .42, strike), 'YXZ');
+  h.blade.rotation.set(lerp(.53 + .18 * run, 2.62, strike), .05, lerp(-1.05, -.23 * arc, strike), 'YXZ');
+  h.tail.rotation.set(.10 + .23 * run + .39 * dash + .06 * Math.sin(t * 4.1), .065 * swing, -.05 * breath);
+  h.tail2.rotation.set(.07 + .17 * run + .24 * dash + .07 * Math.sin(t * 4.1 - .65), .07 * swing, 0);
+  h.pend.rotation.set(.07 + .16 * Math.abs(swing), .16 * breath, -.11 * swing);
+  if (h.legs) {
+    // The ellipsoid at the bottom of each boot supplies the supporting sole in this pose.
+    let lowest = Infinity;
+    for (const leg of h.legs) {
+      leg.updateWorldMatrix(true, false);
+      const m = leg.matrixWorld.elements;
+      const sole = m[13] - .794 * m[5] + .081 * m[9] - Math.hypot(.108 * m[1], .023 * m[5], .183 * m[9]);
+      lowest = Math.min(lowest, sole);
+    }
+    h.body.position.y = (.009 + .035 * swing * swing + .045 * dash - lowest) / hero.scale.y;
+  }
+  swordTrail(phase);
+}
 function draw(dt, now) {
   const t = now / 1000, inGame = G.state !== 'menu';
   let px = 0, pz = 0;
@@ -2115,19 +2477,18 @@ function draw(dt, now) {
   // hero
   hero.position.set(px, 0, pz);
   if (P) {
-    let da = P.face - hero.rotation.y; while (da > PI) da -= TAU; while (da < -PI) da += TAU; hero.rotation.y += da * Math.min(1, dt * 14);
-    const mv = P.moving && G.state === 'play'; if (mv) P.runPh += dt * 11; P.lean = lerp(P.lean, P.dashT > 0 ? .7 : mv ? .26 : 0, Math.min(1, dt * 10));
-    const b = heroParts.body; b.position.y = .16 + Math.sin(t * 3) * .06; b.rotation.x = P.lean; b.scale.set(1, 1 + Math.sin(P.runPh * 2) * .02, P.dashT > 0 ? 1.35 : 1);
-    heroParts.arms[0].rotation.x = mv ? -.5 + Math.sin(P.runPh) * .5 : Math.sin(t * 2) * .06; heroParts.arms[1].rotation.x = mv ? -.5 - Math.sin(P.runPh) * .5 : -Math.sin(t * 2) * .06;
-    heroParts.tail.rotation.x = -.25 - P.lean * 1.6 + Math.sin(t * 5) * .08; heroParts.rib[0].rotation.x = -.5 + P.lean * 1.2 + Math.sin(t * 6) * .25; heroParts.rib[1].rotation.x = -.5 + P.lean * 1.2 + Math.sin(t * 6 + 1.3) * .25; heroParts.rib[0].rotation.y = -.25 + Math.sin(t * 4) * .2; heroParts.rib[1].rotation.y = .25 + Math.sin(t * 4 + 2) * .2;
-    heroParts.pend.rotation.y = t * 2;
-    if (P.atkT > 0) { P.atkT -= dt; heroParts.arms[1].rotation.x = -2.0 * Math.min(1, P.atkT / .1); }
-    heroParts.tail2.rotation.x = -.2 - P.lean * .8 + Math.sin(t * 5 + 1) * .15; heroParts.scarf[0].rotation.x = .75 - P.lean * 1.3 + Math.sin(t * 4) * .12; heroParts.scarf[1].rotation.x = .75 - P.lean * 1.3 + Math.sin(t * 4 + 1.7) * .12; heroParts.scarf[0].rotation.y = -.3 + Math.sin(t * 3) * .15; heroParts.scarf[1].rotation.y = .3 + Math.sin(t * 3 + 2) * .15;
+    hero.visible = G.state !== 'dead';
+    poseHero();
     const sh = P.shield > 0 && G.state !== 'dead'; bellMesh.visible = bellRing.visible = sh; if (sh) { const bs = 1.75 + (P.shield > 1 ? .25 : 0) + Math.sin(t * 5) * .04; bellMesh.position.set(px, .6, pz); bellMesh.scale.set(bs, bs * 1.25, bs); bellMesh.rotation.y = t; bellMesh.material.opacity = .13 + Math.sin(t * 5) * .04 + (P.shield > 1 ? .08 : 0); bellRing.position.set(px, .08, pz); bellRing.scale.set(bs * 2.3, 1, bs * 2.3); }
-    hero.visible = G.state !== 'dead' && !(P.hurtT > 0 && Math.sin(t * 50) > 0);
     const al = lv('aura'); auraDisc.visible = auraEdge.visible = al > 0 && hero.visible; if (al) { const r = auraR() * 2; auraDisc.scale.set(r, 1, r); auraDisc.position.set(px, .05, pz); auraDisc.rotation.y = -t * .6; auraDisc.material.opacity = .32 + Math.sin(t * 4) * .08; auraEdge.scale.set(r * 1.17, 1, r * 1.17); auraEdge.position.set(px, .06, pz); }
   } else hero.rotation.y = Math.sin(t * .4) * .5;
-  heroCircle.position.set(px, .04, pz); heroCircle.rotation.y = t * .8; heroCircle.visible = hero.visible; heroGlow.position.set(px, 1.1, pz); heroGlow.visible = hero.visible; heroGlow.material.opacity = inGame ? .35 : .1;
+  const poseTime = P ? G.t : t, hurtFlash = P && P.hurtT > 0 ? .5 + .5 * Math.cos(P.hurtT * 36) : 0;
+  heroCircle.position.set(px, .035, pz); heroCircle.rotation.y = poseTime * .43; heroCircle.visible = hero.visible;
+  heroCircle.scale.setScalar(2.65); heroCircle.material.color.setHex(hurtFlash > .4 ? 0xdf705d : 0x7cc7af);
+  heroCircle.material.opacity = .24 + .035 * Math.sin(poseTime * 2.65) + .20 * hurtFlash;
+  heroGlow.position.set(px, .23, pz); heroGlow.visible = hero.visible;
+  heroGlow.scale.set(2.35, .80, 1); heroGlow.material.color.setHex(hurtFlash > .4 ? 0xe2856e : 0x7ec8aa);
+  heroGlow.material.opacity = inGame ? .105 + .06 * hurtFlash : .06;
   pLight.position.set(px, 3.2, pz + .5); moon.position.set(px - 14, 30, pz + 12); moon.target.position.set(px, 0, pz);
   // camera
   if (inGame) { camTgt.set(px, 0, pz - 1.2); camPos.lerp(_v1.set(px + CAM_OFF.x, CAM_OFF.y, pz + CAM_OFF.z), Math.min(1, dt * 7)); }
