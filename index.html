@@ -775,17 +775,17 @@ const ET = {
   boss: { hp: 900, spd: 2.9, dmg: 22, r: 1.9, xp: 80, sc: 1, col: 0xff3060, name: '妖王' },
 };
 const UP = {
-  sword: { n: '御剑术', ic: '剑', max: 6, w: 1, evo: '万剑诀', d: ['1 柄短程飞剑追斩近身单敌，基础伤害 8', '剑及更远，单剑伤害提升至 13', '同时祭出 2 柄飞剑，各可穿过 1 名敌人', '3 柄飞剑追斩更远，各可穿过 2 名敌人', '【质变 · 万剑诀】4 柄飞剑，每第 4 次朝目标补发 5 柄扇形飞剑', '5 柄主剑，各可穿过 4 名敌人；扇形剑阵增至 7 柄'] },
-  ring: { n: '剑轮护体', ic: '环', max: 6, w: 1, evo: '剑域', d: ['一柄灵剑贴身环绕，斩击靠近的妖物', '两柄灵剑护身，剑轮略微外移', '三柄灵剑，剑轮更宽，斩击更重', '四柄灵剑，转速与范围提升', '【质变 · 剑域】五柄灵剑周期性向外展开，再收回护身', '六柄灵剑，剑轮展开得更远'] },
-  thunder: { n: '掌心雷', ic: '雷', max: 6, w: 1, evo: '天罚', d: ['近身召来 1 道小雷，基础伤害 9', '落雷打得更远，雷击范围与伤害提升', '落雷增至 2 道，范围继续扩大', '落雷增至 3 道，出手更快', '【质变 · 天罚】最多落雷 5 处，首个雷印再次引下天罚', '九霄神雷：最多落雷 7 处，天罚范围与伤害提升'] },
+  sword: { n: '御剑术', ic: '剑', max: 6, w: 1, evo: '万剑诀', d: ['1 柄短程飞剑追斩近身单敌，基础伤害 8', '剑及更远，单剑伤害提升至 13', '同时祭出 2 柄飞剑，各可穿过 1 名敌人', '3 柄飞剑追斩更远，各可穿过 2 名敌人', '【质变 · 万剑诀】4 柄主剑，每 4 轮向前展开 5 柄金色扇剑', '5 柄主剑各可穿过 4 敌，每 3 轮补发 7 柄更强金剑'] },
+  ring: { n: '剑轮护体', ic: '环', max: 6, w: 1, evo: '剑域', d: ['一柄灵剑贴身环绕，斩击靠近的妖物', '两柄灵剑护身，剑轮略微外移', '三柄灵剑，剑轮更宽，斩击更重', '四柄灵剑，转速与范围提升', '【质变 · 剑域】五剑出环再回斩，两程都能击伤妖物', '六剑加速回环，剑域展开更频繁，回斩更重'] },
+  thunder: { n: '掌心雷', ic: '雷', max: 6, w: 1, evo: '天罚', d: ['近身召来 1 道小雷，基础伤害 9', '落雷打得更远，雷击范围与伤害提升', '落雷增至 2 道，范围继续扩大', '落雷增至 3 道，出手更快', '【质变 · 天罚】最多落雷 5 处，紫色雷印蓄势后劈下重雷', '九霄神雷：7 处落雷更快，金紫天罚造成双倍雷击伤害'] },
   fire: { n: '烈焰符', ic: '火', max: 6, w: 1, evo: '三昧真火', d: ['向近处投出 1 张火符，小范围爆炸，基础伤害 10', '抛得更远，爆炸范围与伤害提升', '爆炸范围再扩大，出手更快', '同时向两处投符，爆炸不叠伤', '【质变 · 三昧真火】爆炸后留下 2 秒火海，灼烧留在其中的妖物', '最多向三处投符，火海扩大并持续 2.4 秒'] },
   frost: { n: '寒霜诀', ic: '霜', max: 6, w: 1, evo: '冰封千里', d: ['近身释放小霜环，基础伤害 6，短暂减速', '霜环扩大，减速更久', '霜环伤害与范围提升，出手更快', '霜环再扩大，减速更久', '【质变 · 冰封千里】冻结妖群，随后向更远处爆发第二圈冰霜', '霜环与二次冰爆范围再扩大，伤害和冻结时间提升'] },
-  qi: { n: '剑气纵横', ic: '气', max: 6, w: 1, evo: '八荒剑气', d: ['向近处斩出一道窄剑气，最多击中 2 个敌人', '剑气更宽、更远，最多击中 3 个敌人', '同时斩出 2 道剑气，每道最多击中 4 个敌人', '剑气加宽，飞得更远，出手更快', '【质变 · 八荒剑气】向八方各斩一道剑气', '八方剑气更宽、更远，每道最多击中 8 个敌人'] },
+  qi: { n: '剑气纵横', ic: '气', max: 6, w: 1, evo: '八荒剑气', d: ['向近处斩出一道窄剑气，最多击中 2 个敌人', '剑气更宽、更远，最多击中 3 个敌人', '同时斩出 2 道剑气，每道最多击中 4 个敌人', '剑气加宽，飞得更远，出手更快', '【质变 · 八荒剑气】八道青芒同时斩向八方，每道最多击中 6 个敌人', '金芒剑气更宽、更远、更快，每道最多击中 8 个敌人'] },
   array: { n: '青莲剑阵', ic: '阵', max: 6, w: 1, evo: '诛仙剑阵', d: ['在近处妖物脚下布一座小阵，落剑点杀阵内敌人', '剑阵扩大，落剑持续更久', '能在更远处布阵，落剑威力提升', '阵域扩大，剑雨更密，冷却缩短', '【质变 · 诛仙剑阵】收阵时落下一柄重剑，斩击阵内群妖', '双莲并蒂：可在两处妖物脚下同时布阵'] },
   taiji: { n: '太极引', ic: '极', max: 6, w: 1, evo: '两仪灭', d: ['在近处布下小漩涡，把妖物拉向阵心再引爆', '漩涡稍大，阵心能布得更远', '牵引更强，爆裂伤害提高', '漩涡范围扩大，布阵更快', '【质变 · 两仪灭】漩涡爆裂后，阵心再次引爆，重创聚在一起的妖物', '阵域与阵心扩大，两次爆裂的伤害提升'] },
-  bell: { n: '金钟罩', ic: '钟', max: 6, w: 1, evo: '金钟长鸣', d: ['每 14 秒凝一层金钟，抵挡一次伤害，破盾时震退贴身妖物', '凝聚更快，破盾波及稍远', '震击更强，护盾冷却缩短', '可储存两层金钟，破盾震击更远', '【质变 · 金钟长鸣】每 5 秒响起钟声，震伤并短暂定住附近妖物', '每 7 秒凝一层，钟声传得更远'] },
+  bell: { n: '金钟罩', ic: '钟', max: 6, w: 1, evo: '金钟长鸣', d: ['每 14 秒凝一层金钟，抵挡一次伤害，破盾时震退贴身妖物', '凝聚更快，破盾波及稍远', '震击更强，护盾冷却缩短', '可储存两层金钟，破盾震击更远', '【质变 · 金钟长鸣】每 5 秒响起钟声，震伤并短暂定住附近妖物', '每 7 秒凝一层，钟声加快至每 4 秒一次，震得更远'] },
   chain: { n: '紫电锁链', ic: '电', max: 6, w: 1, evo: '雷狱', d: ['紫电击中近敌，可传向旁边 1 个目标', '最多连击 3 个目标，传导距离增加', '最多连击 4 个目标，出手更快', '最多连击 5 个目标，雷击更强', '【质变 · 雷狱】最多连击 7 个目标，在末端引爆一次', '最多连击 9 个目标，末端雷爆扩大'] },
-  tide: { n: '横扫千军', ic: '潮', max: 6, w: 1, evo: '分潮剑诀', d: ['从身前推出一道短剑潮，最多扫中 3 个敌人', '剑潮更宽更远，最多扫中 5 个敌人', '出手更快，最多扫中 8 个敌人', '剑潮再扩展，最多扫中 12 个敌人', '【质变 · 分潮剑诀】分出左右两路剑潮，合计可扫中 17 个敌人', '三路剑潮展开更宽的扇面，合计可扫中 24 个敌人'] },
+  tide: { n: '横扫千军', ic: '潮', max: 6, w: 1, evo: '分潮剑诀', d: ['从身前推出一道短剑潮，最多扫中 3 个敌人', '剑潮更宽更远，最多扫中 5 个敌人', '出手更快，最多扫中 8 个敌人', '剑潮再扩展，最多扫中 12 个敌人', '【质变 · 分潮剑诀】两路剑潮向前分海，合计可扫中 17 个敌人', '三路金色剑潮展开大扇面，出手更快，合计可扫中 24 个敌人'] },
   aura: { n: '金光罡气', ic: '罡', max: 6, w: 1, evo: '金光万丈', d: ['贴身的一圈罡气持续灼伤靠近的妖物', '罡气向外扩展，灼伤提升', '罡气更宽，灼伤加深', '罡气继续向外扩展', '【质变 · 金光万丈】周期性向罡气外缘推出金色冲击波', '灼伤更强，冲击波推得更远'] },
   power: { n: '灵力', ic: '灵', max: 5, d: '所有伤害 +12%' },
   mind: { n: '神识', ic: '识', max: 5, d: '功法冷却 -7%' },
@@ -1018,21 +1018,24 @@ function updateWeapons(dt) {
   // 御剑术
   if ((L = w.sword)) {
     if ((cd.sword -= dt) <= 0) {
-      cd.sword = [0, .72, .70, .67, .63, .59, .52][L] * cm;
+      cd.sword = [0, .72, .70, .67, .63, .54, .45][L] * cm;
       const cnt = [0, 1, 1, 2, 3, 4, 5][L], pierce = [0, 0, 0, 1, 2, 3, 4][L];
       const range = [0, 6.5, 8, 10, 13, 16, 20][L];
       const damage = dmgOf([0, 8, 13, 19, 26, 34, 43][L]);
       const ts = nearest(cnt, range);
       if (ts.length) {
         sfx('sword'); P.atkT = .22;
-        if (L >= 5 && ++P.swN % 4 === 0) {
-          sfx('qi'); ring(P.x, P.z, .5, 3, .35, 0x9ff3ff, 'rune', .9); shake(.2);
+        if (L >= 5 && ++P.swN >= (L === 6 ? 3 : 4)) {
+          P.swN = 0;
+          sfx('qi'); tone(740, .16, 'triangle', .065, 1320); tone(1110, .19, 'sine', .045, 1760, .045);
+          ring(P.x, P.z, .5, 3.2, .35, 0xffcf64, 'rune', .9); shake(.23);
           const fan = L === 6 ? 7 : 5;
           const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z);
           const fanHits = new Set();
           for (let k = 0; k < fan; k++) {
             const a = aim + (k - (fan - 1) / 2) * .26;
-            G.swords.push({ x: P.x + Math.sin(a), z: P.z + Math.cos(a), a, remaining: range - 1, pierce: L === 6 ? 3 : 2, dmg: damage * .8, hit: [], fanHits, tg: null, tr: 0 });
+            G.swords.push({ x: P.x + Math.sin(a), z: P.z + Math.cos(a), a, remaining: range - 1, pierce: L === 6 ? 3 : 2, dmg: damage * (L === 6 ? 1.2 : 1.05), hit: [], fanHits, tg: null, tr: 0 });
+            slash(P.x + Math.sin(a) * 2.8, 1.2, P.z + Math.cos(a) * 2.8, a - PI / 2, 4.2, 0xffcf64);
           }
         }
         for (let i = 0; i < cnt; i++) {
@@ -1049,20 +1052,31 @@ function updateWeapons(dt) {
     const s = sw[i], travel = Math.min(s.remaining, 30 * dt); s.remaining -= travel;
     if (s.tg && !s.tg.dead) { const ta = Math.atan2(s.tg.x - s.x, s.tg.z - s.z); let da = ta - s.a; while (da > PI) da -= TAU; while (da < -PI) da += TAU; s.a += clamp(da, -5 * dt, 5 * dt); }
     const vx = Math.sin(s.a) * 30, vz = Math.cos(s.a) * 30; s.x += travel * Math.sin(s.a); s.z += travel * Math.cos(s.a);
-    if ((s.tr -= dt) <= 0) { s.tr = .016; pt(s.x - vx * .02, 1.1, s.z - vz * .02, rnd(-.5, .5), rnd(-.2, .4), rnd(-.5, .5), .28, .5, 0x7fe9ff, 0, 1); }
+    if ((s.tr -= dt) <= 0) { s.tr = .016; pt(s.x - vx * .02, 1.1, s.z - vz * .02, rnd(-.5, .5), rnd(-.2, .4), rnd(-.5, .5), .28, s.fanHits ? .85 : .5, s.fanHits ? 0xffcb52 : 0x7fe9ff, 0, 1); }
     let rm = false;
-    for (const e of G.enemies) { if (e.dead || s.fanHits?.has(e)) continue; const dx = e.x - s.x, dz = e.z - s.z, rr = e.r + .55; if (dx * dx + dz * dz < rr * rr && s.hit.indexOf(e) < 0) { s.hit.push(e); if (s.fanHits) s.fanHits.add(e); hurt(e, s.dmg, 7, s.x - vx, s.z - vz); sparks(s.x, 1.1, s.z, 4, 0x9ff3ff, 20, s.a, .5); slash(e.x, 1.2, e.z, s.a - PI / 2 + rnd(-.6, .6), 2.4 + e.r, 0xffffff); if (s.tg === e) s.tg = null; if (--s.pierce < 0) { rm = true; break; } } }
+    for (const e of G.enemies) { if (e.dead || s.fanHits?.has(e)) continue; const dx = e.x - s.x, dz = e.z - s.z, rr = e.r + .55; if (dx * dx + dz * dz < rr * rr && s.hit.indexOf(e) < 0) { s.hit.push(e); if (s.fanHits) s.fanHits.add(e); hurt(e, s.dmg, 7, s.x - vx, s.z - vz); sparks(s.x, 1.1, s.z, 4, s.fanHits ? 0xffcf64 : 0x9ff3ff, 20, s.a, .5); slash(e.x, 1.2, e.z, s.a - PI / 2 + rnd(-.6, .6), 2.4 + e.r, s.fanHits ? 0xffeab0 : 0xffffff); if (s.tg === e) s.tg = null; if (--s.pierce < 0) { rm = true; break; } } }
     if (rm || s.remaining <= 0) { sw[i] = sw[sw.length - 1]; sw.pop(); }
   }
   // 剑轮
   if ((L = w.ring)) {
-    if (G.rwT > 0) G.rwT -= dt; else if (L >= 5 && (cd.ringB -= dt) <= 0) { cd.ringB = 4.2 * cm; G.rwT = .9; sfx('qi'); shake(.25); ring(P.x, P.z, ringRad(L), ringRad(L, .45), .45, 0xffe9a8, 'ring', 1); }
-    const wv = G.rwT > 0, cnt = L, rad = ringRad(L), d = dmgOf(3 + 4.5 * L) * (wv ? 1.6 : 1); G.orbA += dt * (wv ? 7 : 2.4 + .3 * L);
+    if (G.rwT > 0) {
+      const prev = G.rwT; G.rwT -= dt;
+      if (prev > .45 && G.rwT <= .45) {
+        ring(P.x, P.z, ringRad(L, .45), ringRad(L, 0), .45, 0xffd766, 'ring', .85);
+        tone(784, .16, 'triangle', .065, 392);
+      }
+    } else if (L >= 5 && (cd.ringB -= dt) <= 0) {
+      cd.ringB = (L === 6 ? 2.8 : 3.6) * cm; G.rwT = .9; sfx('qi'); shake(.22);
+      ring(P.x, P.z, ringRad(L), ringRad(L, .45), .45, 0xffe9a8, 'ring', 1);
+    }
+    const wv = G.rwT > 0, cnt = L, rad = ringRad(L);
+    const slashMul = wv ? (G.rwT <= .45 ? 2.4 : 1.8) * (L === 6 ? 1.15 : 1) : 1;
+    const d = dmgOf(3 + 4.5 * L) * slashMul; G.orbA += dt * (wv ? 7 : 2.4 + .3 * L);
     for (let k = 0; k < cnt; k++) { const a = G.orbA + k / cnt * TAU, x = P.x + Math.cos(a) * rad, z = P.z + Math.sin(a) * rad; for (const e of G.enemies) { if (e.dead || e.orbT > 0) continue; const dx = e.x - x, dz = e.z - z, rr = e.r + (wv ? 1.5 : .75); if (dx * dx + dz * dz < rr * rr) { e.orbT = wv ? .2 : .42; hurt(e, d, 9, P.x, P.z); slash(e.x, 1.2, e.z, -a + rnd(-.4, .4), 2.2 + e.r, 0xffe9a8); } } }
   }
   // 掌心雷
   if ((L = w.thunder) && (cd.thunder -= dt) <= 0) {
-    cd.thunder = [0, 2.7, 2.55, 2.3, 2.0, 1.6, 1.4][L] * cm;
+    cd.thunder = [0, 2.7, 2.55, 2.3, 2.0, 1.45, 1.18][L] * cm;
     const ts = randomTargets([0, 1, 1, 2, 3, 5, 7][L], [0, 4, 6, 9, 12, 15, 17][L]);
     const rad = [0, 1, 1.4, 1.9, 2.4, 3, 3.5][L], damage = dmgOf([0, 9, 17, 30, 46, 67, 90][L]);
     if (ts.length) {
@@ -1074,11 +1088,14 @@ function updateWeapons(dt) {
         if (center) hurt(e, damage, 4, center.x, center.z);
       }
       if (L >= 5) {
-        const { x, z } = ts[0], radius = L === 6 ? 5.4 : 4;
-        const strike = damage * (L === 6 ? 1.5 : 1.3);
-        ring(x, z, radius, radius, .45, 0xb9a0ff, 'tele', .85);
+        const { x, z } = ts[0], radius = L === 6 ? 6.4 : 4.8;
+        const strike = damage * (L === 6 ? 2 : 1.6), accent = L === 6 ? 0xffdf80 : 0xcf9aff;
+        ring(x, z, radius, radius, .45, 0xb9a0ff, 'tele', .9);
+        ring(x, z, radius, .65, .45, accent, 'rune', .9);
+        tone(150, .32, 'triangle', .07, 530);
         G.later.push({ t: .45, f: () => {
-          bolt(x, z, 0xe6d0ff, true); nova(x, z, radius, strike, 10, 0xb9a0ff); scorch(x, z, radius * .6); sfx('thunder'); shake(.4);
+          bolt(x, z, accent, true); nova(x, z, radius, strike, 12, 0xb9a0ff); scorch(x, z, radius * .6);
+          sfx('thunder'); tone(110, .25, 'sine', .12, 39); shake(.48);
         } });
       }
     } else cd.thunder = .3;
@@ -1126,29 +1143,44 @@ function updateWeapons(dt) {
   // 罡气
   if ((L = w.aura) && (cd.aura -= dt) <= 0) {
     const rad = auraR(), d = dmgOf(2 + 3 * L);
-    if (L >= 5 && (cd.auraB -= .45) <= 0) { cd.auraB = 3.2 * cm; nova(P.x, P.z, rad * 1.5, dmgOf(9 + 6 * L), 9, 0xffc94a); sfx('fire'); }
+    if (L >= 5 && (cd.auraB -= .45) <= 0) {
+      cd.auraB = (L === 6 ? 2.4 : 3.2) * cm;
+      const waveRad = rad * (L === 6 ? 1.7 : 1.5);
+      nova(P.x, P.z, waveRad, dmgOf(L === 6 ? 87 : 56), L === 6 ? 15 : 10, 0xffc94a); sfx('fire');
+    }
     cd.aura = .45;
     for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - P.x, dz = e.z - P.z, rr = rad + e.r; if (dx * dx + dz * dz < rr * rr) hurt(e, d, 2.5, P.x, P.z, true); }
   }
   // 剑气纵横
   if ((L = w.qi) && (cd.qi -= dt) <= 0) {
-    const range = 4.8 + 1.4 * L;
-    cd.qi = [0, 2.1, 2.0, 1.9, 1.7, 1.6, 1.35][L] * cm; const ts = nearest(1, range);
+    const range = [0, 6.2, 7.6, 9, 10.4, 15, 18][L];
+    cd.qi = [0, 2.1, 2.0, 1.9, 1.7, 1.45, 1.15][L] * cm; const ts = nearest(1, range);
     if (ts.length) {
       const base = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), cnt = [0, 1, 1, 2, 2, 8, 8][L]; sfx('qi'); P.atkT = .25;
+      const sharedHits = cnt === 8 ? new Set() : null;
+      const color = L === 6 ? 0xffdf91 : 0x9ff3ff, speed = L === 6 ? 32 : L === 5 ? 28 : 25;
+      const width = [0, 1.65, 2.5, 3.35, 4.2, 6.2, 7.8][L], damage = dmgOf([0, 10, 18, 26, 34, 62, 90][L]);
       for (let i = 0; i < cnt; i++) {
         const a = base + (cnt === 8 ? i * TAU / 8 : (i - (cnt - 1) / 2) * .25), m = qiMesh.find(q => !q.visible);
-        if (m) m.visible = true;
-        G.qis.push({ x: P.x, z: P.z, a, life: range / 25, w: .8 + .85 * L, dmg: dmgOf(2 + 8 * L), maxHits: L === 6 ? 8 : L + 1, hit: [], m });
+        if (m) { m.visible = true; m.material.color.setHex(color); }
+        G.qis.push({ x: P.x, z: P.z, a, life: range / speed, speed, color, w: width, dmg: damage, maxHits: L === 6 ? 8 : L + 1, hit: [], sharedHits, m });
       }
       if (cnt === 8) { ring(P.x, P.z, .5, 4, .45, 0x9ff3ff, 'ring', 1); shake(.2); }
     } else cd.qi = .25;
   }
   for (let i = G.qis.length - 1; i >= 0; i--) {
     const q = G.qis[i], travelTime = Math.min(dt, q.life); q.life -= travelTime;
-    const sa = Math.sin(q.a), ca = Math.cos(q.a), vx = sa * 25, vz = ca * 25; q.x += vx * travelTime; q.z += vz * travelTime;
-    for (const e of G.enemies) { if (e.dead || q.hit.indexOf(e) >= 0) continue; const dx = e.x - q.x, dz = e.z - q.z; if (Math.abs(dx * sa + dz * ca) < .65 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) { q.hit.push(e); hurt(e, q.dmg, 9, e.x - vx, e.z - vz); slash(e.x, 1.2, e.z, q.a - PI / 2 + rnd(-.4, .4), 2.6 + e.r, 0xbff6ff); if (q.hit.length >= q.maxHits) { q.life = 0; break; } } }
-    for (let k = 0; k < 2; k++) { const o = rnd(-.5, .5) * q.w; pt(q.x + ca * o, rnd(.6, 1.3), q.z - sa * o, -vx * .12, rnd(0, 1), -vz * .12, .3, .6, 0x9ff3ff, 0, 1); }
+    const sa = Math.sin(q.a), ca = Math.cos(q.a), vx = sa * q.speed, vz = ca * q.speed; q.x += vx * travelTime; q.z += vz * travelTime;
+    for (const e of G.enemies) {
+      if (e.dead || (q.sharedHits ? q.sharedHits.has(e) : q.hit.includes(e))) continue;
+      const dx = e.x - q.x, dz = e.z - q.z;
+      if (Math.abs(dx * sa + dz * ca) < .65 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) {
+        q.hit.push(e); if (q.sharedHits) q.sharedHits.add(e);
+        hurt(e, q.dmg, 9, e.x - vx, e.z - vz); slash(e.x, 1.2, e.z, q.a - PI / 2 + rnd(-.4, .4), 2.6 + e.r, 0xbff6ff);
+        if (q.hit.length >= q.maxHits) { q.life = 0; break; }
+      }
+    }
+    for (let k = 0; k < 2; k++) { const o = rnd(-.5, .5) * q.w; pt(q.x + ca * o, rnd(.6, 1.3), q.z - sa * o, -vx * .12, rnd(0, 1), -vz * .12, .3, .6, q.color, 0, 1); }
     if (q.m) { q.m.position.set(q.x, 1, q.z); q.m.rotation.y = q.a; q.m.scale.set(q.w * 1.2, 1, 1.5); q.m.material.opacity = Math.min(1, q.life * 10); }
     if (q.life <= 0) { if (q.m) q.m.visible = false; G.qis.splice(i, 1); }
   }
@@ -1204,36 +1236,40 @@ function updateWeapons(dt) {
   }
   // 横扫千军
   if ((L = w.tide) && (cd.tide -= dt) <= 0) {
-    const reach = 4.5 + 1.8 * L, ts = nearest(1, reach);
-    cd.tide = [0, 5.8, 5.5, 5.1, 4.8, 4.5, 4.1][L] * cm;
+    const reach = [0, 6.3, 8.1, 9.9, 11.7, 16.5, 20][L], ts = nearest(1, reach);
+    cd.tide = [0, 5.8, 5.5, 5.1, 4.8, 3.9, 3.2][L] * cm;
     if (ts.length) {
       const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), lanes = L >= 6 ? 3 : L >= 5 ? 2 : 1;
       const maxHits = [0, 3, 5, 8, 12, 17, 24][L];
       const hit = []; // A cast sweeps each enemy once, including where lanes overlap.
       sfx('qi'); shake(.08 + .025 * L); P.atkT = .3;
       for (let k = 0; k < lanes; k++) {
-        const a = aim + (k - (lanes - 1) / 2) * .46;
-        G.tides.push({ x: P.x, z: P.z, a, d: 0, reach, w: 0, maxWidth: 2.4 + 1.15 * L, dmg: dmgOf(5 + 9 * L), hit, maxHits });
+        const a = aim + (k - (lanes - 1) / 2) * .52;
+        G.tides.push({ x: P.x, z: P.z, a, d: 0, reach, w: 0, maxWidth: [0, 3.55, 4.7, 5.85, 7, 9.8, 12.4][L],
+          speed: [0, 20, 20, 20, 20, 25, 29][L], dmg: dmgOf([0, 14, 23, 32, 41, 72, 108][L]),
+          gleamAt: L >= 5 ? reach * .24 : Infinity, color: L === 6 ? 0xffd379 : 0x9ff3ff, hit, maxHits });
       }
     } else cd.tide = .4;
   }
   for (let i = G.tides.length - 1; i >= 0; i--) {
-    const q = G.tides[i], sa = Math.sin(q.a), ca = Math.cos(q.a), mv = Math.min(q.reach - q.d, 20 * dt);
+    const q = G.tides[i], sa = Math.sin(q.a), ca = Math.cos(q.a), mv = Math.min(q.reach - q.d, q.speed * dt);
     q.x += sa * mv; q.z += ca * mv; q.d += mv; q.w = (.35 + .65 * q.d / q.reach) * q.maxWidth;
+    if (q.d >= q.gleamAt) { slash(q.x, 1.15, q.z, -q.a, q.w * .85, q.color); q.gleamAt += q.reach * .33; }
     for (const e of G.enemies) {
       if (q.hit.length >= q.maxHits) break;
       if (e.dead || q.hit.includes(e)) continue;
       const dx = e.x - q.x, dz = e.z - q.z;
       if (Math.abs(dx * sa + dz * ca) < .65 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) {
+        if (q.maxHits === 24 && q.hit.length === 0) { tone(290, .14, 'triangle', .075, 135); tone(980, .18, 'sine', .06, 1580, .035); }
         q.hit.push(e); hurt(e, q.dmg, 12, e.x - sa, e.z - ca);
       }
     }
-    for (let k = 0; k < 6; k++) { const o = rnd(-.5, .5) * q.w; pt(q.x + ca * o, rnd(.6, 1.6), q.z - sa * o, -sa * 8, rnd(0, 1), -ca * 8, .35, .7, R() < .6 ? 0x9ff3ff : 0xffffff, 0, 1); }
+    for (let k = 0; k < 6; k++) { const o = k < 2 && q.maxHits >= 17 ? (k - .5) * q.w : rnd(-.5, .5) * q.w; pt(q.x + ca * o, rnd(.6, 1.6), q.z - sa * o, -sa * 8, rnd(0, 1), -ca * 8, .35, .7, R() < .6 ? q.color : 0xffffff, 0, 1); }
     if (q.d >= q.reach) G.tides.splice(i, 1);
   }
   // 金钟罩
   if ((L = w.bell)) { const mx = L >= 4 ? 2 : 1; if (P.shield < mx && (cd.bell -= dt) <= 0) { P.shield++; cd.bell = [0, 14, 12.5, 11, 10, 8.5, 7][L] * cm; ring(P.x, P.z, 3.4, 1.4, .4, 0xffd766, 'ring', 1); burst(P.x, 1.2, P.z, 14, 0xffd766, 4, .5, .5, -3); sfx('pick'); }
-    if (L >= 5 && (cd.bellB -= dt) <= 0) { cd.bellB = 5 * cm; sfx('bell'); nova(P.x, P.z, L + .5, dmgOf(10 + 8 * L), 10, 0xffd766, e => { if (e.type !== 'boss') e.freeze = Math.max(e.freeze, .9); }); G.fovK = Math.max(G.fovK, .3); } }
+    if (L >= 5 && (cd.bellB -= dt) <= 0) { cd.bellB = (L === 6 ? 4 : 5) * cm; sfx('bell'); nova(P.x, P.z, L === 6 ? 8 : 6, dmgOf(L === 6 ? 90 : 60), 12, 0xffd766, e => { if (e.type !== 'boss') e.freeze = Math.max(e.freeze, .9); }); G.fovK = Math.max(G.fovK, .3); } }
   // 紫电锁链
   if ((L = w.chain) && (cd.chain -= dt) <= 0) {
     const reach = 4 + 1.35 * L, jumpReach = 1.6 + .65 * L;
