@@ -1659,54 +1659,107 @@ function fallbackSprite(kind) {
   return canvas;
 }
 
+// Sprite-space projection of the two cuts. The fast part crosses the cast direction at .44.
+function fallbackSwordPose(phase,side,aim,highAngle,highY) {
+  const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v);};
+  const turn=d=>Math.atan2(Math.sin(d),Math.cos(d));
+  const wind=side>0?1.63:1.24, contact=ease((.44-.26)/(.60-.26));
+  // The forehand ends at the lower guard from which the next backhand starts.
+  const lowAngle=highAngle+1.18, lowY=highY+2.5;
+  const startAngle=side>0?highAngle:lowAngle, endAngle=side>0?lowAngle:highAngle;
+  const startX=side>0?47:43.5, endX=side>0?43.5:47, startY=side>0?highY:lowY, endY=side>0?lowY:highY;
+  const guard=startAngle+turn(aim-side*wind-startAngle);
+  const sweep=side*wind/contact, finish=guard+sweep, follow=finish+side*.18;
+  const guardX=44+Math.cos(guard)*7, guardY=33+Math.sin(guard)*6;
+  const palm=(angle,reach)=>[43+Math.cos(angle)*reach,34+Math.sin(angle)*reach*.78];
+  let angle, x, y, tilt;
+  if(phase<.26){
+    const k=ease(phase/.26);
+    angle=lerp(startAngle,guard,k); x=lerp(startX,guardX,k); y=lerp(startY,guardY,k); tilt=-side*.075*k;
+  }else if(phase<.60){
+    const k=ease((phase-.26)/.34);
+    angle=guard+sweep*k;
+    // The bent elbow leads. The wrist reaches full extension as the edge passes the target.
+    const reach=7+7*Math.sin(k*Math.PI);
+    [x,y]=palm(angle,reach);
+    x+=(1-k)*(guardX-(43+Math.cos(guard)*7)); y+=(1-k)*(guardY-(34+Math.sin(guard)*7*.78));
+    tilt=side*(k<contact?lerp(-.075,0,k/contact):lerp(0,.11,(k-contact)/(1-contact)));
+  }else if(phase<.77){
+    const k=ease((phase-.60)/.17);
+    angle=lerp(finish,follow,k); [x,y]=palm(angle,7-k); tilt=side*lerp(.11,.09,k);
+  }else{
+    const k=ease((phase-.77)/.23), end=palm(follow,6);
+    angle=follow+turn(endAngle-follow)*k; x=lerp(end[0],endX,k); y=lerp(end[1],endY,k); tilt=side*.09*(1-k);
+  }
+  return {x,y,angle,tilt,length:1-.19*Math.sin(angle)**2};
+}
 function drawFallbackHero(ctx, px, pz, pixelsPerUnit) {
   if (G.state === 'dead') return;
   const face = P ? (P.poseYaw ?? P.face) : .45, facingX = Math.sin(face), facingZ = Math.cos(face);
   const back = facingZ < -.42, dash = P && P.dashT > 0;
   const t = P ? G.t : 0;
-  const stride = P && P.moving ? Math.sin(t * 12) : 0;
-  const attack = P && P.atkT > 0, progress = attack ? clamp(1 - P.atkT / (P.atkDur || .25), 0, 1) : 0;
-  const extension = Math.sin(progress * Math.PI), scale = Math.max(2.95, 37 / pixelsPerUnit) / 72;
-  ctx.save(); ctx.translate(px,pz); ctx.scale(facingX < -.1 ? -scale : scale,scale);
+  const gait=P?Math.sin(P.runPh)*P.stride:0, walkYaw=P?P.face-face:0;
+  const stride=gait*Math.cos(walkYaw), strafe=gait*Math.sin(walkYaw);
+  const attack = P && P.atkT > 0, progress = attack ? clamp(1 - P.atkT / (P.atkDur || .25), 0, 1) : 1;
+  const scale = Math.max(2.95, 37 / pixelsPerUnit) / 72, mirror=facingX<-.1?-1:1;
+  const side=P&&P.atkSide>0?1:-1, bearing=attack?P.poseFace:face;
+  const aim=Math.atan2(Math.cos(bearing)*.78,Math.sin(bearing)*mirror);
+  const restAngle=(back?-1.12:-.73)+stride*.08, restY=(back?34:39)+stride;
+  const hand=fallbackSwordPose(progress,side,aim,restAngle,restY);
+  ctx.save(); ctx.translate(px,pz); ctx.scale(mirror*scale,scale);
   ctx.fillStyle='rgba(5,19,22,.56)'; ctx.beginPath(); ctx.ellipse(0,0,15,4,0,0,Math.PI*2); ctx.fill();
-  ctx.translate(-36,-61 - Math.abs(stride)*2);
+  ctx.translate(-36,-61 - Math.abs(gait)*1.7);
   if (dash) { ctx.translate(36,51); ctx.rotate(.16); ctx.translate(-36,-51); }
   const stroke = (color,width,x0,y0,x1,y1) => {
     ctx.strokeStyle=color; ctx.lineWidth=width; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
   };
   for (const side of [-1,1]) {
-    const x=34+side*5, step=stride*side;
-    const bootX=x+step*4, footY=61+step*3;
+    const x=34+side*5, step=stride*side, cross=strafe*side;
+    const bootX=x+step*3.3+cross*4.5, footY=61+step*3-Math.max(0,cross)*2.2;
     stroke('#485b56',5,x,51,bootX,footY-2);
-    stroke('#b6b49d',1.6,x-2+step,55+step,bootX+2,53+step);
-    stroke('#97a291',1.4,bootX-2,58+step,bootX+2,56+step);
+    stroke('#b6b49d',1.6,x-2+step+cross,55+step,lerp(x,bootX,.5)+2,53+step);
+    stroke('#97a291',1.4,bootX-2,footY-3,bootX+2,footY-5);
     stroke('#182b2c',4,bootX-1,footY-2,bootX+4,footY);
     stroke('#8d826a',1,bootX-2,footY+1,bootX+5,footY+1);
   }
   // The ponytail has its own silhouette and lags behind the moving shoulder.
-  const sway = (dash ? 8 : 0) + (P && P.moving ? 4 + stride*3 : Math.sin(t*2)*1.5);
+  ctx.translate(36,44);ctx.rotate(hand.tilt);ctx.translate(-36,-44);
+  const sway = (dash ? 8 : 0) + (P && P.moving ? 4 + gait*3 : Math.sin(t*2)*1.5);
   ctx.fillStyle='#132529'; ctx.strokeStyle='#68817a'; ctx.lineWidth=1.35; ctx.beginPath();
   ctx.moveTo(31,9); ctx.bezierCurveTo(11,2,20-sway,28,8-sway,39);
   ctx.quadraticCurveTo(25-sway,34,22-sway*.5,19); ctx.quadraticCurveTo(23,11,31,13);
   ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.drawImage(fallbackSprite(back ? 'hero-back':'hero'),0,0);
-  const side = P && P.atkSide < 0 ? -1 : 1;
-  const aim = Math.atan2(facingZ*.68,Math.abs(facingX)+.2);
-  const angle = attack ? aim+side*(progress*2.45-1.28) : (back ? -1.24 : -.93)+stride*.08;
-  const gripX = 47 + extension*8, gripY = 37 + (back ? -3 : 2) + stride;
-  stroke('#223d3b',7,42,30,gripX-2,gripY);
-  stroke('#bbad7c',2,gripX-5,gripY-1,gripX-3,gripY+1);
-  ctx.save(); ctx.translate(gripX,gripY); ctx.rotate(angle);
-  if (attack && extension > .3) {
-    ctx.strokeStyle='rgba(174,237,215,.48)'; ctx.lineWidth=2; ctx.beginPath();
-    ctx.arc(0,0,27,-side*.55,0,side<0); ctx.stroke();
+  if(!back)ctx.drawImage(fallbackSprite('hero'),0,0);
+  if(attack && progress>.28 && progress<.73 && !dash){
+    // Four recent blade positions form a short translucent ribbon along the actual stroke.
+    let prev=hand;
+    for(let i=1;i<=4;i++){
+      const sample=fallbackSwordPose(Math.max(.26,progress-i*.026),side,aim,restAngle,restY);
+      ctx.beginPath();
+      for(const [j,p,r] of [[0,prev,34],[1,sample,34],[2,sample,15],[3,prev,15]]){
+        const x=p.x+Math.cos(p.angle)*r*p.length,y=p.y+Math.sin(p.angle)*r*p.length;
+        if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+      }
+      ctx.closePath();ctx.fillStyle='rgba(153,219,200,'+(.24*(1-i/5)*clamp((.73-progress)/.11,0,1))+')';ctx.fill();
+      prev=sample;
+    }
   }
+  // Two fixed-length bones bring the elbow around before the wrist follows.
+  const dx=hand.x-43,dy=hand.y-30,dist=Math.max(.001,Math.hypot(dx,dy));
+  const along=clamp((dist*dist+8*8-8.5*8.5)/(2*dist),-8,8),bend=Math.sqrt(Math.max(0,64-along*along));
+  const elbowX=43+(dx*along+dy*bend)/dist,elbowY=30+(dy*along-dx*bend)/dist;
+  ctx.lineCap='round';stroke('#284746',6.3,43,30,elbowX,elbowY);
+  stroke('#203633',4.8,elbowX,elbowY,hand.x,hand.y);
+  stroke('#b39a70',1.6,lerp(elbowX,hand.x,.70)-1,lerp(elbowY,hand.y,.70)-1,lerp(elbowX,hand.x,.70)+1,lerp(elbowY,hand.y,.70)+1);
+  ctx.save(); ctx.translate(hand.x,hand.y); ctx.rotate(hand.angle);ctx.scale(hand.length,1);
   stroke('#1b2e31',4,-6,0,3,0);
   ctx.fillStyle='#a6c6c4'; ctx.strokeStyle='#293d40'; ctx.lineWidth=1.3;
   ctx.beginPath();ctx.moveTo(3,-2);ctx.lineTo(27,-1.6);ctx.lineTo(35,0);ctx.lineTo(27,1.7);ctx.lineTo(3,2);ctx.closePath();ctx.fill();ctx.stroke();
   stroke('#fff7df',1.7,4,-.7,32,-.25);stroke('#d1b47a',2.8,3,-5,3,5);
   ctx.fillStyle='#e9c4a3';ctx.beginPath();ctx.arc(-1,0,2.5,0,Math.PI*2);ctx.fill();
-  ctx.restore(); ctx.restore();
+  ctx.restore();
+  if(back)ctx.drawImage(fallbackSprite('hero-back'),0,0);
+  ctx.restore();
 }
 
 function drawFallback2D(ctx, now) {
@@ -1884,7 +1937,7 @@ function resetGame() {
   G.enemies.forEach(e => { if (e.mesh) scene.remove(e.mesh); }); G.picks.forEach(p => scene.remove(p.mesh));
   Object.assign(G, { t: 0, kills: 0, enemies: [], swords: [], bullets: [], gems: [], picks: [], fires: [], teles: [], nums: [], pending: [], shake: 0, hitStop: 0, orbA: 0, boss: null, spawnAcc: 0, eliteT: 40, bossT: 120, batT: 32, bossN: 0, wave: 1, deadT: 0, ambT: 0, kickX: 0, kickZ: 0, fovK: 0, ab: 0, hsCd: 0, qis: [], forms: [], rains: [], vorts: [], tides: [], later: [], pools: [], rwT: 0, combo: 0, comboT: 0 });
   P = { x: 0, z: 0, vx: 0, vz: 0, face: 0, hp: 120, maxHp: 120, level: 1, xp: 0, inv: 0, hurtT: 0, dashT: 0, dashCd: 0, ddx: 0, ddz: 1, dmgMul: 1, trib: null, w: { sword: 1 }, cd: { sword: .12, thunder: 0, fire: 0, frost: 0, aura: 0, qi: 0, array: 0, taiji: 0, bell: 0, chain: 0, tide: 0, ringB: 2, auraB: 1.5, bellB: 2 }, swN: 0, shield: 0, ghostT: 0, moving: false,
-    atkT: 0, atkDur: .22, atkSide: -1, poseFace: 0, poseYaw: 0, runPh: 0, stride: 0, lean: 0 };
+    atkT: 0, atkDur: .44, atkSide: -1, atkTarget: null, prepared: {}, faceHold: 0, poseFace: 0, poseYaw: 0, runPh: 0, stride: 0, lean: 0 };
   rings.forEach(o => o.m.visible = false); fireSpr.forEach(s => s.visible = false); qiMesh.concat(formMesh, taijiMesh).forEach(m => m.visible = false); chunks.length = 0; streaks.length = 0;
   $('boss').style.display = 'none';
 }
@@ -2072,12 +2125,9 @@ function die() {
     '</div><dl class="result-arts"><dt>所修功法</dt><dd>' + names + '</dd></dl>';
 }
 const fmtT = t => String(t / 60 | 0).padStart(2, '0') + ':' + String(t % 60 | 0).padStart(2, '0');
-function startSwordPose(duration, aim) {
-  if (P.atkT > 0) return;
-  P.atkT = P.atkDur = duration;
-  P.atkSide = -P.atkSide;
-  if (!P.moving && P.dashT <= 0) P.poseFace = aim;
-}
+const swordRelease = .44;
+const swordPeriods = [0, .62, .57, .54, .50, .46, .38];
+const swordRanges = [0, 9, 12, 16, 20, 24, 28];
 function updatePlayer(dt) {
   let mx = G.input.x, mz = G.input.z;
   if (!G.bot) { mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x; mz = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0) + joy.z; }
@@ -2087,14 +2137,22 @@ function updatePlayer(dt) {
   if (G.input.dash && P.dashCd <= 0 && P.dashT <= 0) { P.dashT = .17; P.dashCd = 2.4 * (1 - .08 * lv('swift')); P.inv = Math.max(P.inv, .42); sfx('dash'); ring(P.x, P.z, .4, 3.2, .3, 0x7fe9ff, 'ring', 1); burst(P.x, .8, P.z, 14, 0x9ff3ff, 7, .4, .5, 0); }
   G.input.dash = false;
   const sp = 7.6 * (1 + .07 * lv('swift'));
-  if (P.dashT > 0) { P.dashT -= dt; P.vx = P.ddx * 36; P.vz = P.ddz * 36; if ((P.ghostT -= dt) <= 0) { P.ghostT = .028; spawnGhost(P.x, P.z, P.face); } pt(P.x + rnd(-.3, .3), rnd(.3, 1.6), P.z + rnd(-.3, .3), 0, 0, 0, .4, .6, 0x7fe9ff, 0, 0); }
+  if (P.dashT > 0) { P.dashT -= dt; P.vx = P.ddx * 36; P.vz = P.ddz * 36; if ((P.ghostT -= dt) <= 0) { P.ghostT = .028; spawnGhost(P.x, P.z, P.poseYaw); } pt(P.x + rnd(-.3, .3), rnd(.3, 1.6), P.z + rnd(-.3, .3), 0, 0, 0, .4, .6, 0x7fe9ff, 0, 0); }
   else { P.vx = mx * sp; P.vz = mz * sp; }
   P.x += P.vx * dt; P.z += P.vz * dt;
   // The two renderers sample the same pose clock. Pauses and hit-stop hold the pose.
   P.atkT = Math.max(0, P.atkT - dt);
-  if (P.moving || P.dashT > 0) P.poseFace = P.face;
+  P.faceHold = Math.max(0, P.faceHold - dt);
+  if (P.atkTarget && !P.atkTarget.dead && P.atkT >= P.atkDur * (1 - swordRelease)) {
+    P.poseFace = Math.atan2(P.atkTarget.x - P.x, P.atkTarget.z - P.z);
+  } else if (!P.faceHold && (P.moving || P.dashT > 0)) {
+    P.poseFace = P.face;
+  }
   const turn = P.poseFace - P.poseYaw;
-  P.poseYaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-dt * 18));
+  const turnSpeed = P.atkT > 0 ? Math.max(20, 8 / P.atkDur) : 12;
+  const yawStep = Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-dt * turnSpeed));
+  const maxTurn = (P.atkT > 0 ? PI / (.34 * P.atkDur) : 10) * dt;
+  P.poseYaw += clamp(yawStep, -maxTurn, maxTurn);
   const running = P.moving && P.dashT <= 0 ? Math.min(1, ml) : 0;
   P.stride = lerp(P.stride, running, 1 - Math.exp(-dt * 14));
   P.runPh = (P.runPh + dt * (5 + sp) * P.stride) % TAU;
@@ -2107,6 +2165,50 @@ function nearest(n, maxD) {
   const out = [], m2 = maxD * maxD;
   for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - P.x, dz = e.z - P.z, d = dx * dx + dz * dz; if (d < m2) { e._d = d; out.push(e); } }
   out.sort((a, b) => a._d - b._d); if (out.length > n) out.length = n; return out;
+}
+// Prepare during the existing cooldown so the blade crosses the target as the spell leaves.
+function swordCastTargets(id, dt, count, range, period, retry) {
+  let time = P.cd[id] -= dt;
+  const duration = Math.min(.44, .92 * period), lead = swordRelease * duration;
+  if (time > lead) return null;
+  let target = P.prepared[id];
+  if (!target) {
+    if (id === 'sword' && P.atkT > 0) return null;
+    target = nearest(1, range)[0];
+    if (!target) { P.cd[id] = lead + retry; return null; }
+    P.prepared[id] = target;
+    // The other two arts can fire alongside the main sword without restarting its arm.
+    const mainPeriod = swordPeriods[lv('sword')] * cdMul();
+    const nextSword = P.cd.sword - swordRelease * Math.min(.44, .92 * mainPeriod);
+    if (!P.atkT && (id === 'sword' || !mainPeriod || nextSword >= duration || !nearest(1, swordRanges[lv('sword')]).length)) {
+      time = P.cd[id] = Math.max(time, lead - dt);
+      P.atkDur = duration;
+      P.atkT = duration - (lead - time);
+      P.atkSide = -P.atkSide;
+      P.atkTarget = target;
+      P.poseFace = Math.atan2(target.x - P.x, target.z - P.z);
+      P.faceHold = duration + .26;
+    } else if (P.atkTarget === target && P.atkT > (1 - swordRelease) * P.atkDur) {
+      time = P.cd[id] = P.atkT - (1 - swordRelease) * P.atkDur;
+    }
+  }
+  if (time > 1e-8) return null;
+  delete P.prepared[id];
+  const targets = nearest(count, range);
+  P.cd[id] = period;
+  // Finish a committed cut even if a dash carries the caster out of range.
+  // If its target fell, a nearby foe along the same line can take its place.
+  if (target.dead) {
+    const aim = Math.atan2(target.x - P.x, target.z - P.z);
+    target = targets.find(e => Math.cos(Math.atan2(e.x - P.x, e.z - P.z) - aim) > .87) || target;
+  }
+  if (targets[0] !== target) {
+    const i = targets.indexOf(target);
+    if (i >= 0) targets.splice(i, 1);
+    targets.unshift(target);
+    targets.length = Math.min(count, targets.length);
+  }
+  return targets;
 }
 function randomTargets(n, maxD) {
   const c = [], m2 = maxD * maxD; for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - P.x, dz = e.z - P.z; if (dx * dx + dz * dz < m2) c.push(e); }
@@ -2147,36 +2249,31 @@ function updateWeapons(dt) {
   }
   // 御剑术
   if ((L = w.sword)) {
-    if ((cd.sword -= dt) <= 0) {
-      cd.sword = [0, .62, .57, .54, .50, .46, .38][L] * cm;
-      const cnt = [0, 1, 2, 3, 4, 5, 6][L], pierce = [0, 0, 1, 2, 3, 4, 6][L];
-      const range = [0, 9, 12, 16, 20, 24, 28][L];
-      const damage = dmgOf([0, 18, 22, 32, 42, 54, 70][L]);
-      const ts = nearest(cnt, range);
-      if (ts.length) {
-        sfx('sword'); startSwordPose(.22, Math.atan2(ts[0].x - P.x, ts[0].z - P.z));
-        if (L === 6 && ++P.swN >= 2) {
-          P.swN = 0;
-          sfx('qi'); tone(740, .16, 'triangle', .065, 1320); tone(1110, .19, 'sine', .045, 1760, .045);
-          ring(P.x, P.z, .5, 3.2, .35, 0xffcf64, 'rune', .9); shake(.23);
-          const fan = 11;
-          const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z);
-          const fanHits = new Set();
-          for (let k = 0; k < fan; k++) {
-            const a = aim + (k - (fan - 1) / 2) * .36;
-            G.swords.push({ x: P.x + Math.sin(a), z: P.z + Math.cos(a), a, remaining: range + 2, pierce: 8, dmg: damage * 1.25, hit: [], fanHits, tg: null, tr: 0 });
-            slash(P.x + Math.sin(a) * 2.8, 1.2, P.z + Math.cos(a) * 2.8, a - PI / 2, 4.2, 0xffcf64);
-          }
-        }
-        // Main swords can pierce a crowd, but each volley can strike a heavy target twice.
-        const heavyHits = cnt > 2 ? new Map() : null;
-        for (let i = 0; i < cnt; i++) {
-          const tg = ts[i % ts.length], a = Math.atan2(tg.x - P.x, tg.z - P.z) + (i >= ts.length ? rnd(-.35, .35) : 0);
-          G.swords.push({ x: P.x + Math.sin(a) * .6, z: P.z + Math.cos(a) * .6, a, remaining: range - .6, pierce, dmg: damage, hit: [], heavyHits, tg, tr: 0 });
-          slash(P.x + Math.sin(a) * 1.2, 1.1, P.z + Math.cos(a) * 1.2, a - PI / 2, 2.6, 0x9ff3ff);
+    const cnt = L, range = swordRanges[L];
+    const ts = swordCastTargets('sword', dt, cnt, range, swordPeriods[L] * cm, .15);
+    if (ts) {
+      const pierce = [0, 0, 1, 2, 3, 4, 6][L], damage = dmgOf([0, 18, 22, 32, 42, 54, 70][L]);
+      sfx('sword');
+      if (L === 6 && ++P.swN >= 2) {
+        P.swN = 0;
+        sfx('qi'); tone(740, .16, 'triangle', .065, 1320); tone(1110, .19, 'sine', .045, 1760, .045);
+        ring(P.x, P.z, .5, 3.2, .35, 0xffcf64, 'rune', .9); shake(.23);
+        const fan = 11;
+        const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z);
+        const fanHits = new Set();
+        for (let k = 0; k < fan; k++) {
+          const a = aim + (k - (fan - 1) / 2) * .36;
+          G.swords.push({ x: P.x + Math.sin(a), z: P.z + Math.cos(a), a, remaining: range + 2, pierce: 8, dmg: damage * 1.25, hit: [], fanHits, tg: null, tr: 0 });
+          slash(P.x + Math.sin(a) * 2.8, 1.2, P.z + Math.cos(a) * 2.8, a - PI / 2, 4.2, 0xffcf64);
         }
       }
-      else cd.sword = .15;
+      // Main swords can pierce a crowd, but each volley can strike a heavy target twice.
+      const heavyHits = cnt > 2 ? new Map() : null;
+      for (let i = 0; i < cnt; i++) {
+        const tg = ts[i % ts.length], a = Math.atan2(tg.x - P.x, tg.z - P.z) + (i >= ts.length ? rnd(-.35, .35) : 0);
+        G.swords.push({ x: P.x + Math.sin(a) * .6, z: P.z + Math.cos(a) * .6, a, remaining: range - .6, pierce, dmg: damage, hit: [], heavyHits, tg, tr: 0 });
+        slash(P.x + Math.sin(a) * 1.2, 1.1, P.z + Math.cos(a) * 1.2, a - PI / 2, 2.6, 0x9ff3ff);
+      }
     }
   }
   const sw = G.swords;
@@ -2325,11 +2422,11 @@ function updateWeapons(dt) {
     for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - P.x, dz = e.z - P.z, rr = rad + e.r; if (dx * dx + dz * dz < rr * rr) hurt(e, d, 2.5, P.x, P.z, true); }
   }
   // 剑气纵横
-  if ((L = w.qi) && (cd.qi -= dt) <= 0) {
+  if ((L = w.qi)) {
     const range = [0, 6.2, 8, 13, 18, 24, 28][L];
-    cd.qi = [0, 1.68, 1.5, 1.38, 1.2, 1.04, .89][L] * cm; const ts = nearest(1, range);
-    if (ts.length) {
-      const base = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), cnt = [0, 1, 1, 2, 2, 3, 8][L]; sfx('qi'); startSwordPose(.25, base);
+    const ts = swordCastTargets('qi', dt, 1, range, [0, 1.68, 1.5, 1.38, 1.2, 1.04, .89][L] * cm, .25);
+    if (ts) {
+      const base = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), cnt = [0, 1, 1, 2, 2, 3, 8][L]; sfx('qi');
       const sharedHits = cnt >= 3 ? new Set() : null;
       const color = L === 6 ? 0xffdf91 : 0x9ff3ff, speed = L === 6 ? 32 : L === 5 ? 28 : 25;
       const width = [0, 1.65, 2.6, 4.6, 6, 8, 9.2][L], damage = dmgOf([0, 18, 24, 36, 52, 79, 108][L]);
@@ -2340,7 +2437,7 @@ function updateWeapons(dt) {
         G.qis.push({ x: P.x, z: P.z, a, life: range / speed, speed, color, w: width, dmg: damage, maxHits, hit: [], sharedHits, m });
       }
       if (cnt === 8) { ring(P.x, P.z, .5, 4, .45, 0x9ff3ff, 'ring', 1); shake(.2); }
-    } else cd.qi = .25;
+    }
   }
   for (let i = G.qis.length - 1; i >= 0; i--) {
     const q = G.qis[i], travelTime = Math.min(dt, q.life); q.life -= travelTime;
@@ -2411,21 +2508,21 @@ function updateWeapons(dt) {
     }
   }
   // 横扫千军
-  if ((L = w.tide) && (cd.tide -= dt) <= 0) {
-    const reach = [0, 6.3, 9.2, 14, 19, 26, 30][L], ts = nearest(1, reach);
-    cd.tide = [0, 4.55, 4.05, 3.6, 3.15, 2.7, 2.3][L] * cm;
-    if (ts.length) {
+  if ((L = w.tide)) {
+    const reach = [0, 6.3, 9.2, 14, 19, 26, 30][L];
+    const ts = swordCastTargets('tide', dt, 1, reach, [0, 4.55, 4.05, 3.6, 3.15, 2.7, 2.3][L] * cm, .4);
+    if (ts) {
       const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), lanes = L === 6 ? 3 : 1;
       const maxHits = [0, 3, 6, 12, 22, 45, 75][L];
       const hit = []; // A cast sweeps each enemy once, including where lanes overlap.
-      sfx('qi'); shake(.08 + .025 * L); startSwordPose(.3, aim);
+      sfx('qi'); shake(.08 + .025 * L);
       for (let k = 0; k < lanes; k++) {
         const a = aim + (k - (lanes - 1) / 2) * .52;
         G.tides.push({ x: P.x, z: P.z, a, d: 0, reach, rank: L, w: 0, maxWidth: [0, 3.55, 5.6, 9.2, 12.5, 17, 20.5][L],
           speed: [0, 20, 20, 23, 26, 31, 35][L], dmg: dmgOf([0, 22, 31, 45, 65, 96, 132][L]),
           gleamAt: L === 6 ? reach * .24 : Infinity, color: L === 6 ? 0xffd379 : 0x9ff3ff, hit, maxHits });
       }
-    } else cd.tide = .4;
+    }
   }
   for (let i = G.tides.length - 1; i >= 0; i--) {
     const q = G.tides[i], sa = Math.sin(q.a), ca = Math.cos(q.a), mv = Math.min(q.reach - q.d, q.speed * dt);
@@ -2691,42 +2788,58 @@ const swordTrail = (() => {
   geo.setIndex(indices); geo.setDrawRange(0, 0);
   const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors:true, side:THREE.DoubleSide, transparent:true, depthWrite:false }));
   mesh.visible = false; mesh.frustumCulled = false; scene.add(mesh);
+  const times = new Float64Array(samples);
   let count = 0, last = -1, previousSide = 0;
   return function updateSwordTrail(phase) {
-    if (!hero.visible || P.atkT <= 0 || P.lean > .55 || previousSide !== P.atkSide || G.t < last) {
+    if (!hero.visible || P.atkT <= 0 || previousSide !== P.atkSide || G.t < last) {
       count = 0; last = -1; mesh.visible = false; previousSide = P.atkSide;
     }
-    if (!hero.visible || P.atkT <= 0 || P.lean > .55) return;
-    if (phase >= .13 && phase <= .80 && (last < 0 || G.t - last >= .012)) {
+    if (!hero.visible || P.atkT <= 0) return;
+    if (phase >= .25 && phase <= .64 && (last < 0 || G.t - last >= .008)) {
       const blade = heroParts.blade;
       blade.updateWorldMatrix(true, false);
       positions.copyWithin(0, 6);
+      times.copyWithin(0, 1); times[samples - 1] = G.t;
       _v1.set(0, 1.22, 0).applyMatrix4(blade.matrixWorld).toArray(positions, positions.length - 6);
       _v1.set(0, 1.40, 0).applyMatrix4(blade.matrixWorld).toArray(positions, positions.length - 3);
       count = Math.min(samples, count + 1);
-      geo.setDrawRange((samples - count) * 6, Math.max(0, count - 1) * 6);
       geo.attributes.position.needsUpdate = true; last = G.t;
     }
+    while (count && G.t - times[samples - count] > .085) count--;
+    geo.setDrawRange((samples - count) * 6, Math.max(0, count - 1) * 6);
     mesh.visible = count > 1;
-    mesh.material.opacity = .30 * clamp((1 - phase) / .22, 0, 1);
+    mesh.material.opacity = .34 * clamp((.77 - phase) / .13, 0, 1);
   };
 })();
+const bladeYawPitch=new THREE.Euler(0,0,0,'YXZ');
+const swordGripWorld=new THREE.Quaternion(), swordArmInverse=new THREE.Quaternion();
+const swordRoll=new THREE.Quaternion(), swordAxis=V(0,1,0);
 function poseHero() {
   const t = G.t, run = P.stride, dash = P.lean;
   const breath = Math.sin(t * 2.65), beat = Math.sin(P.runPh), swing = beat * run;
   const h = heroParts, right = h.arms[1], left = h.arms[0];
   const phase = P.atkT > 0 ? 1 - P.atkT / P.atkDur : 0;
   const ease = THREE.MathUtils.smoothstep;
-  const strike = ease(phase, 0, .22) * (1 - ease(phase, .72, 1)) * (1 - dash);
-  const arc = (1 - 2 * ease(phase, .17, .72)) * P.atkSide;
+  const strike = ease(phase, 0, .26) * (1 - ease(phase, .77, 1));
+  const turn = ease(phase, .21, .61), reach = ease(phase, .28, .54);
+  const bladeCut = ease(phase, .27, .61), follow = ease(phase, .55, .77);
+  const side = P.atkSide, across = side * (1 - 2 * turn);
+  const travelAngle=P.face-P.poseYaw, forward=Math.cos(travelAngle), lateral=Math.sin(travelAngle);
+  const stepSwing=swing*forward, sideSwing=swing*lateral;
   const recoil = Math.max(0, (P.hurtT - .48) / .22);
   hero.rotation.y = P.poseYaw;
-  h.body.position.set(.027 * swing, 0, 0);
-  h.body.rotation.set(.14 * run + .49 * dash - .15 * recoil, -.085 * swing + .34 * arc * strike, .045 * swing - .06 * recoil);
-  h.head.rotation.set(-.08 * run - .24 * dash + .035 * breath, .065 * swing - .18 * arc * strike, -.032 * swing);
+  h.body.position.set(.027*stepSwing+.065*across*strike,0,(-.035+.13*reach)*strike);
+  h.body.rotation.set((.14*run+.45*dash)*forward-.15*recoil+strike*(-.025+.105*reach),
+    -.085*stepSwing+.34*across*strike,
+    .045*stepSwing-(.14*run+.43*dash)*lateral-.06*recoil-.055*across*strike);
+  h.head.rotation.set(-(.08*run+.24*dash)*forward+.035*breath-.048*reach*strike,
+    .065*stepSwing-.24*across*strike, -.032*stepSwing+.10*dash*lateral);
   for (let i = 0; i < 2; i++) {
     const side = i ? 1 : -1, flutter = Math.sin(t * 5.6 + i * 1.6);
-    if (h.legs) h.legs[i].rotation.set(-side * (.69 * swing + .33 * dash) - .10 * run, 0, side * (.03 + .045 * dash));
+    const plant=(1-run)*(1-dash)*strike;
+    if (h.legs) h.legs[i].rotation.set(-side*(.69*stepSwing+.33*dash*forward)-.10*run*forward
+        +side*(.15+.075*across)*plant-.055*reach*strike,
+      lateral*(.12*run+.06*dash),side*(.03+.045*dash+.51*sideSwing+.26*dash*lateral+.11*plant));
     h.rib[i].rotation.set(-.30 + .30 * run + .48 * dash + flutter * .08, -side * (.18 + .04 * breath) + swing * .08, 0);
     h.scarf[i].rotation.set(-.20 + .45 * run + .48 * dash + flutter * .10, -side * .18 + .11 * swing, 0);
   }
@@ -2745,15 +2858,30 @@ function poseHero() {
     h.coat[i].rotation.set(lift,side*(late*.060*run+wind*.055),
       side*(wind*(back?.22:.12)+.06*Math.abs(late)*run));
   }
-  left.rotation.set(-.12-.64*swing+.42*dash-.50*strike+.045*breath,-.17-.22*strike,.045+.22*strike-.11*run);
-  right.rotation.set(lerp(-.22 + .64 * swing + .51 * dash - .04 * breath, -.90 - .24 * arc, strike),
-    lerp(.14, .12 + .91 * arc, strike), lerp(.26 + .11 * dash, .42, strike), 'YXZ');
-  // Fold the supporting arm into a sword seal, then open the sword elbow during the cut.
-  const extension=ease(phase,.20,.68);
-  h.elbows[0].rotation.set(-.48-.21*run-.61*strike-.09*breath,-.10,.16+.11*strike);
-  const elbowBend=lerp(-.54-.13*run,-1.07+.80*extension,strike);
-  h.elbows[1].rotation.set(elbowBend,-.04,-.065);
-  h.blade.rotation.set(lerp(.53+.18*run,2.62,strike)-elbowBend,.05,lerp(-1.05,-.23*arc,strike),'YXZ');
+  left.rotation.set(-.12-.64*stepSwing+.42*dash-.34*strike+.045*breath,
+    -.17+(.18*across-.12)*strike,.045+.18*strike-.11*run);
+  h.elbows[0].rotation.set(-.48-.21*run-strike*(.43+.18*(1-reach))-.09*breath,-.10,.16+.11*strike);
+
+  // The torso starts the turn, then the shoulder carries the hand and the bent elbow opens.
+  const armLift=side>0 ? -.40 : -.66;
+  const armYaw=side>0 ? lerp(.39,-.58,turn) : lerp(-.48,.35,turn);
+  right.rotation.set(lerp(-.22+.64*stepSwing+.51*dash-.04*breath,
+      armLift-.42*reach+.15*follow,strike),
+    lerp(.14,armYaw,strike),lerp(.26+.11*dash,.39+.12*across,strike),'YXZ');
+  const restBend=-.54-.13*run;
+  h.elbows[1].rotation.set(lerp(restBend,-1.12+.78*reach-.21*follow,strike),
+    -.04+.04*across*strike,-.065+.06*across*strike);
+  // The descending stroke settles low; the return stroke starts there and restores the high guard.
+  const lowGuard=P.atkT>0 ? (side>0 ? bladeCut : 1-bladeCut) : (side>0 ? 1 : 0);
+  const sideBias=lateral*(.14*run+.38*dash)*(.35+.65*Math.sin(PI*bladeCut));
+  const guardYaw=lerp(.47,-.40,lowGuard)+.18*stepSwing+.13*dash;
+  const yaw=lerp(guardYaw,side*(1.02-1.96*bladeCut-.11*follow)-.17-sideBias,strike);
+  const cutHeight=side>0 ? .80-.92*bladeCut-.095*follow : -.13+.72*bladeCut+.075*follow;
+  const elevation=lerp(lerp(.50,.16,lowGuard)+.24*stepSwing+.15*dash,cutHeight,strike);
+  swordGripWorld.setFromEuler(bladeYawPitch.set(PI/2-elevation,yaw,0,'YXZ'));
+  swordGripWorld.multiply(swordRoll.setFromAxisAngle(swordAxis,-.34+.22*side*bladeCut*strike));
+  swordArmInverse.copy(h.body.quaternion).multiply(right.quaternion).multiply(h.elbows[1].quaternion).invert();
+  h.blade.quaternion.copy(swordArmInverse.multiply(swordGripWorld));
   h.mantle.rotation.set(.025*breath+.065*run+.12*dash, .018*swing, -.025*strike);
   h.tail.rotation.set(.10 + .23 * run + .39 * dash + .06 * Math.sin(t * 4.1), .065 * swing, -.05 * breath);
   h.tail2.rotation.set(.07 + .17 * run + .24 * dash + .07 * Math.sin(t * 4.1 - .65), .07 * swing, 0);
