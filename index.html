@@ -775,18 +775,18 @@ const ET = {
   boss: { hp: 900, spd: 2.9, dmg: 22, r: 1.9, xp: 80, sc: 1, col: 0xff3060, name: '妖王' },
 };
 const UP = {
-  sword: { n: '御剑术', ic: '剑', max: 6, w: 1, evo: '万剑诀', d: ['2 柄飞剑自动追斩最近的妖物，可贯穿 1 个敌人', '伤害提升', '同时祭出 3 柄飞剑，贯穿 +1', '出剑更快', '【质变 · 万剑诀】每第 4 次出剑向四周齐射 20 柄贯穿飞剑', '5 柄飞剑，贯穿 4'] },
-  ring: { n: '剑轮护体', ic: '环', max: 6, w: 1, evo: '剑域', d: ['2 柄灵剑环身飞旋，斩击近身之敌', '灵剑增至 3 柄', '剑轮范围扩大，伤害提升', '灵剑增至 4 柄', '【质变 · 剑域】剑轮周期性向外扩张成巨大剑圈，绞杀大片妖物', '6 柄灵剑，转速大增'] },
-  thunder: { n: '掌心雷', ic: '雷', max: 6, w: 1, evo: '天罚', d: ['每次召唤 2 道天雷轰击妖群', '每次落雷 3 道', '雷击范围扩大', '每次落雷 4 道', '【质变 · 天罚】每次施放追加一道巨型天雷，轰击大范围', '九霄神雷：每次 7 道'] },
-  fire: { n: '烈焰符', ic: '火', max: 6, w: 1, evo: '三昧真火', d: ['掷出火符，落地爆炸', '爆炸范围扩大', '每次掷出 2 张火符', '伤害大幅提升', '【质变 · 三昧真火】爆炸后溅射 6 团子火并留下持续燃烧的火海', '三昧真火：每次 3 张'] },
-  frost: { n: '寒霜诀', ic: '霜', max: 6, w: 1, evo: '冰封千里', d: ['释放寒气环，伤害并减速周围妖物', '范围扩大', '减速更久，伤害提升', '冷却缩短', '【质变 · 冰封千里】寒气冻结妖物，并追加一圈更大的冰爆', '范围与伤害再提升'] },
-  qi: { n: '剑气纵横', ic: '气', max: 6, w: 1, evo: '八荒剑气', d: ['斩出一道贯穿一切的月牙剑气', '剑气更宽', '同时斩出 2 道剑气', '剑气更宽，出手更快', '【质变 · 八荒剑气】同时向八个方向斩出剑气', '剑气更宽，出手更快'] },
-  array: { n: '青莲剑阵', ic: '阵', max: 6, w: 1, evo: '诛仙剑阵', d: ['在妖群中布下剑阵，剑雨持续坠落', '剑阵持续更久', '剑阵范围扩大', '剑雨更密，冷却缩短', '【质变 · 诛仙剑阵】剑阵结束时坠下一柄擎天巨剑，范围重创', '双莲并蒂：同时布下 2 座剑阵'] },
-  taiji: { n: '太极引', ic: '极', max: 6, w: 1, evo: '两仪灭', d: ['太极漩涡牵引妖物聚拢，随后爆裂', '漩涡范围扩大', '冷却缩短，伤害提升', '漩涡范围扩大', '【质变 · 两仪灭】漩涡爆裂范围大增，并追加一圈覆盖全屏的余波', '漩涡范围与伤害大增'] },
-  bell: { n: '金钟罩', ic: '钟', max: 6, w: 1, evo: '金钟长鸣', d: ['每 14 秒凝聚一层金钟，抵挡一次伤害并震退群妖', '凝聚更快', '凝聚更快，震击更强', '可同时储存 2 层金钟', '【质变 · 金钟长鸣】金钟每 5 秒自鸣一次，震伤并定身周围妖物', '凝聚更快：7 秒一层'] },
-  chain: { n: '紫电锁链', ic: '电', max: 6, w: 1, evo: '雷狱', d: ['紫电在妖物之间连环弹跳 5 次', '弹跳 6 次', '弹跳 8 次，出手更快', '弹跳 10 次', '【质变 · 雷狱】紫电每次弹跳都会引发小范围雷爆', '弹跳 16 次'] },
-  tide: { n: '横扫千军', ic: '潮', max: 6, w: 1, evo: '十面埋伏', d: ['一整排巨剑组成剑潮横扫全场，贯穿沿途一切妖物', '剑潮更宽', '冷却缩短，伤害提升', '剑潮更宽', '【质变 · 十面埋伏】两道剑潮交叉横扫全场', '三道剑潮呈扇形横扫'] },
-  aura: { n: '金光罡气', ic: '罡', max: 6, w: 1, evo: '金光万丈', d: ['身周罡气持续灼烧近身妖物', '罡气范围扩大', '伤害提升', '罡气范围扩大', '【质变 · 金光万丈】罡气周期性爆发金色冲击波，震退全场', '罡气范围与伤害大增'] },
+  sword: { n: '御剑术', ic: '剑', max: 6, w: 1, evo: '万剑诀', d: ['1 柄短程飞剑追斩近身单敌，基础伤害 8', '剑及更远，单剑伤害提升至 13', '同时祭出 2 柄飞剑，各可穿过 1 名敌人', '3 柄飞剑追斩更远，各可穿过 2 名敌人', '【质变 · 万剑诀】4 柄飞剑，每第 4 次朝目标补发 5 柄扇形飞剑', '5 柄主剑，各可穿过 4 名敌人；扇形剑阵增至 7 柄'] },
+  ring: { n: '剑轮护体', ic: '环', max: 6, w: 1, evo: '剑域', d: ['一柄灵剑贴身环绕，斩击靠近的妖物', '两柄灵剑护身，剑轮略微外移', '三柄灵剑，剑轮更宽，斩击更重', '四柄灵剑，转速与范围提升', '【质变 · 剑域】五柄灵剑周期性向外展开，再收回护身', '六柄灵剑，剑轮展开得更远'] },
+  thunder: { n: '掌心雷', ic: '雷', max: 6, w: 1, evo: '天罚', d: ['近身召来 1 道小雷，基础伤害 9', '落雷打得更远，雷击范围与伤害提升', '落雷增至 2 道，范围继续扩大', '落雷增至 3 道，出手更快', '【质变 · 天罚】最多落雷 5 处，首个雷印再次引下天罚', '九霄神雷：最多落雷 7 处，天罚范围与伤害提升'] },
+  fire: { n: '烈焰符', ic: '火', max: 6, w: 1, evo: '三昧真火', d: ['向近处投出 1 张火符，小范围爆炸，基础伤害 10', '抛得更远，爆炸范围与伤害提升', '爆炸范围再扩大，出手更快', '同时向两处投符，爆炸不叠伤', '【质变 · 三昧真火】爆炸后留下 2 秒火海，灼烧留在其中的妖物', '最多向三处投符，火海扩大并持续 2.4 秒'] },
+  frost: { n: '寒霜诀', ic: '霜', max: 6, w: 1, evo: '冰封千里', d: ['近身释放小霜环，基础伤害 6，短暂减速', '霜环扩大，减速更久', '霜环伤害与范围提升，出手更快', '霜环再扩大，减速更久', '【质变 · 冰封千里】冻结妖群，随后向更远处爆发第二圈冰霜', '霜环与二次冰爆范围再扩大，伤害和冻结时间提升'] },
+  qi: { n: '剑气纵横', ic: '气', max: 6, w: 1, evo: '八荒剑气', d: ['向近处斩出一道窄剑气，最多击中 2 个敌人', '剑气更宽、更远，最多击中 3 个敌人', '同时斩出 2 道剑气，每道最多击中 4 个敌人', '剑气加宽，飞得更远，出手更快', '【质变 · 八荒剑气】向八方各斩一道剑气', '八方剑气更宽、更远，每道最多击中 8 个敌人'] },
+  array: { n: '青莲剑阵', ic: '阵', max: 6, w: 1, evo: '诛仙剑阵', d: ['在近处妖物脚下布一座小阵，落剑点杀阵内敌人', '剑阵扩大，落剑持续更久', '能在更远处布阵，落剑威力提升', '阵域扩大，剑雨更密，冷却缩短', '【质变 · 诛仙剑阵】收阵时落下一柄重剑，斩击阵内群妖', '双莲并蒂：可在两处妖物脚下同时布阵'] },
+  taiji: { n: '太极引', ic: '极', max: 6, w: 1, evo: '两仪灭', d: ['在近处布下小漩涡，把妖物拉向阵心再引爆', '漩涡稍大，阵心能布得更远', '牵引更强，爆裂伤害提高', '漩涡范围扩大，布阵更快', '【质变 · 两仪灭】漩涡爆裂后，阵心再次引爆，重创聚在一起的妖物', '阵域与阵心扩大，两次爆裂的伤害提升'] },
+  bell: { n: '金钟罩', ic: '钟', max: 6, w: 1, evo: '金钟长鸣', d: ['每 14 秒凝一层金钟，抵挡一次伤害，破盾时震退贴身妖物', '凝聚更快，破盾波及稍远', '震击更强，护盾冷却缩短', '可储存两层金钟，破盾震击更远', '【质变 · 金钟长鸣】每 5 秒响起钟声，震伤并短暂定住附近妖物', '每 7 秒凝一层，钟声传得更远'] },
+  chain: { n: '紫电锁链', ic: '电', max: 6, w: 1, evo: '雷狱', d: ['紫电击中近敌，可传向旁边 1 个目标', '最多连击 3 个目标，传导距离增加', '最多连击 4 个目标，出手更快', '最多连击 5 个目标，雷击更强', '【质变 · 雷狱】最多连击 7 个目标，在末端引爆一次', '最多连击 9 个目标，末端雷爆扩大'] },
+  tide: { n: '横扫千军', ic: '潮', max: 6, w: 1, evo: '分潮剑诀', d: ['从身前推出一道短剑潮，扫过前方一小片敌人', '剑潮向两侧张开，推得更远', '伤害提升，出手更快', '剑潮更宽、更远', '【质变 · 分潮剑诀】剑潮分作左右两路，向前交错扫出', '三路剑潮向前展开，覆盖更宽的扇面'] },
+  aura: { n: '金光罡气', ic: '罡', max: 6, w: 1, evo: '金光万丈', d: ['贴身的一圈罡气持续灼伤靠近的妖物', '罡气向外扩展，灼伤提升', '罡气更宽，灼伤加深', '罡气继续向外扩展', '【质变 · 金光万丈】周期性向罡气外缘推出金色冲击波', '灼伤更强，冲击波推得更远'] },
   power: { n: '灵力', ic: '灵', max: 5, d: '所有伤害 +12%' },
   mind: { n: '神识', ic: '识', max: 5, d: '功法冷却 -7%' },
   swift: { n: '身法', ic: '风', max: 5, d: '移动速度 +7%，瞬步冷却 -8%' },
@@ -945,7 +945,14 @@ function updateBullets(dt) {
 /* ---------- player ---------- */
 function hurtPlayer(d, fx, fz, src) {
   if (P.inv > 0 || G.state !== 'play' || G.god) return; G.lastSrc = src || 'bullet';
-  if (P.shield > 0) { const L = lv('bell'); P.shield--; P.inv = .9; sfx('bell'); shake(.45); G.ab = Math.max(G.ab, .5); G.fovK = Math.max(G.fovK, .5); areaHurt(P.x, P.z, 7, dmgOf(30 + 15 * L), 26); flash(P.x, 1.4, P.z, 16, 0xffd766, .4); ring(P.x, P.z, 1, 8, .5, 0xffd766, 'ring', 1); ring(P.x, P.z, .5, 6, .7, 0xffe9a8, 'rune', .8); burst(P.x, 1.2, P.z, 40, 0xffd766, 14, .7, .6, 4); sparks(P.x, 1, P.z, 24, 0xffe9a8, 24); num(P.x, 2.6, P.z, '金钟', false, '#ffd766'); return; }
+  if (P.shield > 0) {
+    const L = lv('bell'), rad = 1.45 + .65 * L;
+    P.shield--; P.inv = .9; sfx('bell'); shake(.3);
+    areaHurt(P.x, P.z, rad, dmgOf(5 + 7 * L), 6 + 2 * L);
+    flash(P.x, 1.4, P.z, rad * 2.5, 0xffd766, .4);
+    ring(P.x, P.z, .6, rad, .5, 0xffd766, 'ring', 1); ring(P.x, P.z, .4, rad * .8, .6, 0xffe9a8, 'rune', .8);
+    burst(P.x, 1.2, P.z, 12 + 3 * L, 0xffd766, rad * 2, .6, .6, 4); num(P.x, 2.6, P.z, '金钟', false, '#ffd766'); return;
+  }
   P.hp -= d; P.inv = .7; P.hurtT = .7; shake(.5); G.ab = 1; { const kx = P.x - fx, kz = P.z - fz, kl = Math.hypot(kx, kz) || 1; G.kickX += kx / kl * .5; G.kickZ += kz / kl * .5; } G.hitStop = Math.max(G.hitStop, .06); sfx('hurt'); num(P.x, 2.4, P.z, '-' + Math.round(d), false, '#ff6b78');
   if (!HEADLESS) { const v = $('vign'); v.style.transition = 'none'; v.style.opacity = .9; requestAnimationFrame(() => { v.style.transition = 'opacity .6s'; v.style.opacity = 0; }); }
   burst(P.x, 1, P.z, 12, 0xff5060, 8, .4, .5, 10); ring(P.x, P.z, .5, 4.5, .35, 0xff5060, 'ring', 1);
@@ -988,93 +995,181 @@ function randomTargets(n, maxD) {
 }
 function areaHurt(x, z, r, d, kb, eff, quiet) { let n = 0; for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - x, dz = e.z - z, rr = r + e.r; if (dx * dx + dz * dz < rr * rr) { if (eff) eff(e); hurt(e, d, kb, x, z, quiet); n++; } } return n; }
 function nova(x, z, r, d, kb, col, eff) { areaHurt(x, z, r, d, kb, eff); flash(x, 1.2, z, r * 2.6, col, .35); ring(x, z, .6, r, .45, col, 'ring', 1); ring(x, z, .4, r * .85, .6, 0xffffff, 'disc', .5); ring(x, z, .5, r * .7, .6, col, 'rune', .7); sparks(x, .6, z, 24, col, 28); burst(x, .6, z, 30, col, r * 1.6, .6, .6, 5); shake(.35); G.ab = Math.max(G.ab, .4); fxLight.position.set(x, 4, z); fxLight.color.set(col); fxLight.intensity = 4; }
-const ringRad = L => (L >= 3 ? 4.1 : 3.3) + (G.rwT > 0 ? Math.sin((1 - G.rwT / .9) * PI) * 8.5 : 0);
+const ringRad = (L, pulse = G.rwT) => 1.35 + .45 * L + (pulse > 0 ? Math.sin((1 - pulse / .9) * PI) * (L - 1) : 0);
 const fireSpr = []; for (let i = 0; i < 10; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.glow, color: 0xff8a30, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.scale.setScalar(2.6); s.visible = false; scene.add(s); fireSpr.push(s); }
 function updateWeapons(dt) {
   const cm = cdMul(), w = P.w, cd = P.cd; let L;
   for (let i = G.later.length - 1; i >= 0; i--) { const o = G.later[i]; if ((o.t -= dt) <= 0) { G.later.splice(i, 1); o.f(); } }
-  for (let i = G.pools.length - 1; i >= 0; i--) { const p = G.pools[i]; p.t += dt; if ((p.tick -= dt) <= 0) { p.tick = .4; areaHurt(p.x, p.z, p.r, p.dmg, 0, null, true); } for (let k = 0; k < 3; k++) { const a = R() * TAU, d = Math.sqrt(R()) * p.r; pt(p.x + Math.cos(a) * d, .2, p.z + Math.sin(a) * d, 0, rnd(2, 5), 0, .5, .7, R() < .5 ? 0xff7a20 : 0xffd766, -2, .5); } if (p.t >= p.dur) G.pools.splice(i, 1); }
+  for (let i = G.pools.length - 1; i >= 0; i--) {
+    const p = G.pools[i]; p.t += dt;
+    if ((p.tick -= dt) <= 0) {
+      p.tick = .4;
+      for (const e of G.enemies) {
+        if (e.dead || e.burnAfter > G.t) continue;
+        if ((e.x - p.x) ** 2 + (e.z - p.z) ** 2 < (e.r + p.r) ** 2) {
+          e.burnAfter = G.t + .4 - 1e-6;
+          hurt(e, p.dmg, 0, p.x, p.z, true);
+        }
+      }
+    }
+    for (let k = 0; k < 3; k++) { const a = R() * TAU, d = Math.sqrt(R()) * p.r; pt(p.x + Math.cos(a) * d, .2, p.z + Math.sin(a) * d, 0, rnd(2, 5), 0, .5, .7, R() < .5 ? 0xff7a20 : 0xffd766, -2, .5); }
+    if (p.t >= p.dur) G.pools.splice(i, 1);
+  }
   // 御剑术
   if ((L = w.sword)) {
     if ((cd.sword -= dt) <= 0) {
-      cd.sword = [0, .8, .78, .75, .66, .62, .52][L] * cm; const cnt = [0, 2, 2, 3, 3, 4, 5][L], pierce = [0, 1, 1, 2, 2, 3, 4][L];
-      const ts = nearest(cnt, 20);
-      if (ts.length) { sfx('sword'); P.atkT = .22; if (L >= 5 && ++P.swN % 4 === 0) { sfx('qi'); ring(P.x, P.z, .5, 8, .45, 0x9ff3ff, 'rune', .9); ring(P.x, P.z, .5, 10, .4, 0xffffff, 'ring', 1); shake(.2); for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; G.swords.push({ x: P.x + Math.sin(a), z: P.z + Math.cos(a), a, life: .95, pierce: 99, dmg: dmgOf(13 + 5 * L) * 1.3, hit: [], tg: null, tr: 0 }); } } for (let i = 0; i < cnt; i++) { const tg = ts[i % ts.length]; let a = Math.atan2(tg.x - P.x, tg.z - P.z) + (i >= ts.length ? rnd(-.35, .35) : 0); G.swords.push({ x: P.x + Math.sin(a) * .6, z: P.z + Math.cos(a) * .6, a, life: 1.5, pierce, dmg: dmgOf(13 + 5 * L), hit: [], tg, tr: 0 }); slash(P.x + Math.sin(a) * 1.2, 1.1, P.z + Math.cos(a) * 1.2, a - PI / 2, 2.6, 0x9ff3ff); } }
+      cd.sword = [0, .72, .70, .67, .63, .59, .52][L] * cm;
+      const cnt = [0, 1, 1, 2, 3, 4, 5][L], pierce = [0, 0, 0, 1, 2, 3, 4][L];
+      const range = [0, 6.5, 8, 10, 13, 16, 20][L];
+      const damage = dmgOf([0, 8, 13, 19, 26, 34, 43][L]);
+      const ts = nearest(cnt, range);
+      if (ts.length) {
+        sfx('sword'); P.atkT = .22;
+        if (L >= 5 && ++P.swN % 4 === 0) {
+          sfx('qi'); ring(P.x, P.z, .5, 3, .35, 0x9ff3ff, 'rune', .9); shake(.2);
+          const fan = L === 6 ? 7 : 5;
+          const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z);
+          const fanHits = new Set();
+          for (let k = 0; k < fan; k++) {
+            const a = aim + (k - (fan - 1) / 2) * .26;
+            G.swords.push({ x: P.x + Math.sin(a), z: P.z + Math.cos(a), a, remaining: range - 1, pierce: L === 6 ? 3 : 2, dmg: damage * .8, hit: [], fanHits, tg: null, tr: 0 });
+          }
+        }
+        for (let i = 0; i < cnt; i++) {
+          const tg = ts[i % ts.length], a = Math.atan2(tg.x - P.x, tg.z - P.z) + (i >= ts.length ? rnd(-.35, .35) : 0);
+          G.swords.push({ x: P.x + Math.sin(a) * .6, z: P.z + Math.cos(a) * .6, a, remaining: range - .6, pierce, dmg: damage, hit: [], tg, tr: 0 });
+          slash(P.x + Math.sin(a) * 1.2, 1.1, P.z + Math.cos(a) * 1.2, a - PI / 2, 2.6, 0x9ff3ff);
+        }
+      }
       else cd.sword = .15;
     }
   }
   const sw = G.swords;
   for (let i = sw.length - 1; i >= 0; i--) {
-    const s = sw[i]; s.life -= dt;
+    const s = sw[i], travel = Math.min(s.remaining, 30 * dt); s.remaining -= travel;
     if (s.tg && !s.tg.dead) { const ta = Math.atan2(s.tg.x - s.x, s.tg.z - s.z); let da = ta - s.a; while (da > PI) da -= TAU; while (da < -PI) da += TAU; s.a += clamp(da, -5 * dt, 5 * dt); }
-    const vx = Math.sin(s.a) * 30, vz = Math.cos(s.a) * 30; s.x += vx * dt; s.z += vz * dt;
+    const vx = Math.sin(s.a) * 30, vz = Math.cos(s.a) * 30; s.x += travel * Math.sin(s.a); s.z += travel * Math.cos(s.a);
     if ((s.tr -= dt) <= 0) { s.tr = .016; pt(s.x - vx * .02, 1.1, s.z - vz * .02, rnd(-.5, .5), rnd(-.2, .4), rnd(-.5, .5), .28, .5, 0x7fe9ff, 0, 1); }
-    let rm = s.life <= 0;
-    if (!rm) for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - s.x, dz = e.z - s.z, rr = e.r + .55; if (dx * dx + dz * dz < rr * rr && s.hit.indexOf(e) < 0) { s.hit.push(e); hurt(e, s.dmg, 7, s.x - vx, s.z - vz); sparks(s.x, 1.1, s.z, 4, 0x9ff3ff, 20, s.a, .5); slash(e.x, 1.2, e.z, s.a - PI / 2 + rnd(-.6, .6), 2.4 + e.r, 0xffffff); if (s.tg === e) s.tg = null; if (--s.pierce < 0) { rm = true; break; } } }
-    if (rm) { sw[i] = sw[sw.length - 1]; sw.pop(); }
+    let rm = false;
+    for (const e of G.enemies) { if (e.dead || s.fanHits?.has(e)) continue; const dx = e.x - s.x, dz = e.z - s.z, rr = e.r + .55; if (dx * dx + dz * dz < rr * rr && s.hit.indexOf(e) < 0) { s.hit.push(e); if (s.fanHits) s.fanHits.add(e); hurt(e, s.dmg, 7, s.x - vx, s.z - vz); sparks(s.x, 1.1, s.z, 4, 0x9ff3ff, 20, s.a, .5); slash(e.x, 1.2, e.z, s.a - PI / 2 + rnd(-.6, .6), 2.4 + e.r, 0xffffff); if (s.tg === e) s.tg = null; if (--s.pierce < 0) { rm = true; break; } } }
+    if (rm || s.remaining <= 0) { sw[i] = sw[sw.length - 1]; sw.pop(); }
   }
   // 剑轮
   if ((L = w.ring)) {
-    if (G.rwT > 0) G.rwT -= dt; else if (L >= 5 && (cd.ringB -= dt) <= 0) { cd.ringB = 4.2 * cm; G.rwT = .9; sfx('qi'); shake(.25); ring(P.x, P.z, 3, 13, .7, 0xffe9a8, 'ring', 1); ring(P.x, P.z, 2, 11, .8, 0xffd766, 'rune', .7); }
-    const wv = G.rwT > 0, cnt = [0, 2, 3, 3, 4, 5, 6][L] * (wv ? 2 : 1), rad = ringRad(L), d = dmgOf(8 + 3.2 * L) * (wv ? 2.2 : 1); G.orbA += dt * (wv ? 9 : L >= 6 ? 4.2 : 3);
+    if (G.rwT > 0) G.rwT -= dt; else if (L >= 5 && (cd.ringB -= dt) <= 0) { cd.ringB = 4.2 * cm; G.rwT = .9; sfx('qi'); shake(.25); ring(P.x, P.z, ringRad(L), ringRad(L, .45), .45, 0xffe9a8, 'ring', 1); }
+    const wv = G.rwT > 0, cnt = L, rad = ringRad(L), d = dmgOf(3 + 4.5 * L) * (wv ? 1.6 : 1); G.orbA += dt * (wv ? 7 : 2.4 + .3 * L);
     for (let k = 0; k < cnt; k++) { const a = G.orbA + k / cnt * TAU, x = P.x + Math.cos(a) * rad, z = P.z + Math.sin(a) * rad; for (const e of G.enemies) { if (e.dead || e.orbT > 0) continue; const dx = e.x - x, dz = e.z - z, rr = e.r + (wv ? 1.5 : .75); if (dx * dx + dz * dz < rr * rr) { e.orbT = wv ? .2 : .42; hurt(e, d, 9, P.x, P.z); slash(e.x, 1.2, e.z, -a + rnd(-.4, .4), 2.2 + e.r, 0xffe9a8); } } }
   }
   // 掌心雷
   if ((L = w.thunder) && (cd.thunder -= dt) <= 0) {
-    cd.thunder = [0, 2.3, 2.2, 2.1, 2.0, 1.6, 1.4][L] * cm; const ts = randomTargets([0, 2, 3, 3, 4, 5, 7][L], 17), rad = L >= 3 ? 3.5 : 2.8;
-    if (ts.length) { sfx('thunder'); shake(.22); ts.forEach(e => { bolt(e.x, e.z, 0x9fb8ff, L >= 6); areaHurt(e.x, e.z, rad, dmgOf(24 + 11 * L), 4); });
-      if (L >= 5) { const e = ts[0], x = e.x, z = e.z; G.later.push({ t: .25, f: () => { bolt(x, z, 0xe6d0ff, true); for (let k = 0; k < 4; k++) { const a = k * PI / 2 + R(); bolt(x + Math.cos(a) * 4.5, z + Math.sin(a) * 4.5, 0x9fb8ff, false); } nova(x, z, 7.5, dmgOf(24 + 11 * L) * 2.2, 14, 0xb9a0ff); scorch(x, z, 4.5); sfx('thunder'); shake(.6); hitstop(.05); G.fovK = Math.max(G.fovK, .5); } }); } } else cd.thunder = .3;
+    cd.thunder = [0, 2.7, 2.55, 2.3, 2.0, 1.6, 1.4][L] * cm;
+    const ts = randomTargets([0, 1, 1, 2, 3, 5, 7][L], [0, 4, 6, 9, 12, 15, 17][L]);
+    const rad = [0, 1, 1.4, 1.9, 2.4, 3, 3.5][L], damage = dmgOf([0, 9, 17, 30, 46, 67, 90][L]);
+    if (ts.length) {
+      sfx('thunder'); shake(.22);
+      for (const e of ts) bolt(e.x, e.z, 0x9fb8ff, L >= 6);
+      for (const e of G.enemies) {
+        if (e.dead) continue;
+        const center = ts.find(t => (t.x - e.x) ** 2 + (t.z - e.z) ** 2 < (rad + e.r) ** 2);
+        if (center) hurt(e, damage, 4, center.x, center.z);
+      }
+      if (L >= 5) {
+        const { x, z } = ts[0], radius = L === 6 ? 5.4 : 4;
+        const strike = damage * (L === 6 ? 1.5 : 1.3);
+        ring(x, z, radius, radius, .45, 0xb9a0ff, 'tele', .85);
+        G.later.push({ t: .45, f: () => {
+          bolt(x, z, 0xe6d0ff, true); nova(x, z, radius, strike, 10, 0xb9a0ff); scorch(x, z, radius * .6); sfx('thunder'); shake(.4);
+        } });
+      }
+    } else cd.thunder = .3;
   }
   // 烈焰符
   if ((L = w.fire) && (cd.fire -= dt) <= 0) {
-    cd.fire = 2.3 * cm; const ts = randomTargets([0, 1, 1, 2, 2, 2, 3][L], 14);
-    if (ts.length) ts.forEach((e, i) => { const spr = fireSpr.find(s => !s.visible); if (spr) spr.visible = true; G.fires.push({ x0: P.x, z0: P.z, x1: e.x + e.kx * .1, z1: e.z, t: -i * .12, dur: .5, dmg: dmgOf((L >= 4 ? 44 : 28) + 10 * L), rad: [0, 3.8, 4.6, 4.6, 4.6, 6.4, 6.4][L], spr, evo: L >= 5 }); }); else cd.fire = .3;
+    cd.fire = [0, 3, 2.9, 2.7, 2.55, 2.4, 2.3][L] * cm;
+    const ts = randomTargets([0, 1, 1, 1, 2, 2, 3][L], [0, 4.5, 6, 8, 10, 12, 14][L]);
+    const rad = [0, 1.25, 1.8, 2.6, 3.6, 5, 6.4][L], damage = dmgOf([0, 10, 20, 35, 54, 78, 104][L]);
+    const blastHits = new Set();
+    if (ts.length) ts.forEach((e, i) => {
+      const spr = fireSpr.find(s => !s.visible); if (spr) spr.visible = true;
+      G.fires.push({ x0: P.x, z0: P.z, x1: e.x, z1: e.z, t: -i * .12, dur: .5, dmg: damage, rad, spr, blastHits, burn: L < 5 ? 0 : L === 5 ? 2 : 2.4 });
+    }); else cd.fire = .3;
   }
   for (let i = G.fires.length - 1; i >= 0; i--) {
     const f = G.fires[i]; f.t += dt; if (f.t < 0) continue; const k = Math.min(1, f.t / f.dur), x = lerp(f.x0, f.x1, k), z = lerp(f.z0, f.z1, k), y = 1.2 + Math.sin(k * PI) * 4.5;
     if (f.spr) f.spr.position.set(x, y, z); pt(x, y, z, rnd(-1, 1), rnd(0, 1.5), rnd(-1, 1), .4, .8, R() < .5 ? 0xff8a30 : 0xffd766, -1, 1);
-    if (k >= 1) { if (f.spr) f.spr.visible = false; G.fires.splice(i, 1); areaHurt(f.x1, f.z1, f.rad, f.dmg, 9); if (f.evo) { G.pools.push({ x: f.x1, z: f.z1, r: f.rad, t: 0, dur: 3.2, tick: .2, dmg: f.dmg * .2 }); ring(f.x1, f.z1, f.rad, f.rad, 3.2, 0xff6a10, 'disc', .55, 1); ring(f.x1, f.z1, f.rad * .8, f.rad * .8, 3.2, 0xffb040, 'rune', .5, 1); for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + R(), fx2 = f.x1 + Math.cos(a) * f.rad * 1.2, fz2 = f.z1 + Math.sin(a) * f.rad * 1.2, d2 = f.dmg * .5; G.later.push({ t: .12 + k * .05, f: () => { areaHurt(fx2, fz2, 2.6, d2, 6); flash(fx2, 1, fz2, 7, 0xff9a40, .3); ring(fx2, fz2, .3, 2.8, .35, 0xff7a20, 'ring', 1); burst(fx2, .5, fz2, 12, 0xff7a20, 9, .5, .6, 8); sparks(fx2, .5, fz2, 6, 0xffb050, 18); } }); } } sfx('fire'); shake(.3); scorch(f.x1, f.z1, f.rad * .7); sparks(f.x1, .5, f.z1, 16, 0xffb050, 22); debris(f.x1, .2, f.z1, 5, 0x3a3540, 6); G.ab = Math.max(G.ab, .35); flash(f.x1, 1.2, f.z1, f.rad * 3.6, 0xff9a40, .38); ring(f.x1, f.z1, .5, f.rad, .4, 0xff7a20, 'ring', 1); ring(f.x1, f.z1, .3, f.rad * .9, .55, 0xffc060, 'disc', .9); burst(f.x1, .5, f.z1, 34, 0xff7a20, 12, .7, .7, 9); burst(f.x1, .5, f.z1, 16, 0xffe07a, 8, .5, .5, 5); burst(f.x1, .5, f.z1, 10, 0x666070, 5, 1, .9, -2, .6); fxLight.position.set(f.x1, 4, f.z1); fxLight.color.set(0xff8a30); fxLight.intensity = 4; }
+    if (k >= 1) {
+      if (f.spr) f.spr.visible = false;
+      G.fires.splice(i, 1);
+      for (const e of G.enemies) {
+        if (e.dead || f.blastHits.has(e)) continue;
+        if ((e.x - f.x1) ** 2 + (e.z - f.z1) ** 2 < (f.rad + e.r) ** 2) {
+          f.blastHits.add(e); hurt(e, f.dmg, 9, f.x1, f.z1);
+        }
+      }
+      if (f.burn) {
+        G.pools.push({ x: f.x1, z: f.z1, r: f.rad, t: 0, dur: f.burn, tick: .2, dmg: f.dmg * .2 });
+        ring(f.x1, f.z1, f.rad, f.rad, f.burn, 0xff6a10, 'disc', .55, 1);
+        ring(f.x1, f.z1, f.rad * .8, f.rad * .8, f.burn, 0xffb040, 'rune', .5, 1);
+      }
+      sfx('fire'); shake(.3); scorch(f.x1, f.z1, f.rad * .7); sparks(f.x1, .5, f.z1, 16, 0xffb050, 22); debris(f.x1, .2, f.z1, 5, 0x3a3540, 6); G.ab = Math.max(G.ab, .35); flash(f.x1, 1.2, f.z1, f.rad * 3.6, 0xff9a40, .38); ring(f.x1, f.z1, .5, f.rad, .4, 0xff7a20, 'ring', 1); ring(f.x1, f.z1, .3, f.rad * .9, .55, 0xffc060, 'disc', .9); burst(f.x1, .5, f.z1, 34, 0xff7a20, 12, .7, .7, 9); burst(f.x1, .5, f.z1, 16, 0xffe07a, 8, .5, .5, 5); burst(f.x1, .5, f.z1, 10, 0x666070, 5, 1, .9, -2, .6); fxLight.position.set(f.x1, 4, f.z1); fxLight.color.set(0xff8a30); fxLight.intensity = 4; }
   }
   // 寒霜诀
   if ((L = w.frost) && (cd.frost -= dt) <= 0) {
-    cd.frost = (L >= 4 ? 2.8 : 3.6) * cm; const rad = [0, 8, 9.5, 9.5, 9.5, 11.5, 12.5][L], sl = L >= 3 ? 3.6 : 2.4;
-    areaHurt(P.x, P.z, rad, dmgOf(13 + 7 * L), 5, e => { e.slow = sl; if (L >= 5 && e.type !== 'boss') e.freeze = 1.5; });
-    if (L >= 5) { const x = P.x, z = P.z, r2 = rad * 1.5, d2 = dmgOf(13 + 7 * L) * 1.3; G.later.push({ t: .4, f: () => { nova(x, z, r2, d2, 10, 0x9fe6ff, e => { e.slow = sl; if (e.type !== 'boss') e.freeze = 1.5; }); debris(x, .3, z, 26, 0xcfefff, r2 * .9); sfx('frost'); for (let k = 0; k < 14; k++) { const a = k / 14 * TAU; flash(x + Math.cos(a) * r2 * .8, 1, z + Math.sin(a) * r2 * .8, 4, 0xbfefff, .4); } } }); }
+    cd.frost = [0, 4, 3.8, 3.5, 3.2, 2.9, 2.8][L] * cm;
+    const rad = [0, 2.2, 3.4, 4.9, 6.8, 9.4, 12.5][L], sl = [0, .7, 1.1, 1.6, 2.2, 2.9, 3.6][L];
+    const damage = dmgOf([0, 6, 12, 20, 30, 42, 55][L]), freezeTime = L === 6 ? 1.5 : 1;
+    areaHurt(P.x, P.z, rad, damage, 5, e => { e.slow = sl; if (L >= 5 && e.type !== 'boss') e.freeze = freezeTime; });
+    if (L >= 5) { const x = P.x, z = P.z, r2 = rad * 1.5, d2 = damage * 1.3; G.later.push({ t: .4, f: () => { nova(x, z, r2, d2, 10, 0x9fe6ff, e => { e.slow = sl; if (e.type !== 'boss') e.freeze = freezeTime; }); debris(x, .3, z, 26, 0xcfefff, r2 * .9); sfx('frost'); for (let k = 0; k < 14; k++) { const a = k / 14 * TAU; flash(x + Math.cos(a) * r2 * .8, 1, z + Math.sin(a) * r2 * .8, 4, 0xbfefff, .4); } } }); }
     sfx('frost'); ring(P.x, P.z, 1, rad, .5, 0x9fe6ff, 'ring', 1); ring(P.x, P.z, .5, rad, .7, 0x5fbfff, 'disc', .6); ring(P.x, P.z, .5, rad * .7, .6, 0xffffff, 'rune', .5);
     for (let i = 0; i < 46; i++) { const a = R() * TAU, s = rnd(.5, 1) * rad * 2; pt(P.x, .4, P.z, Math.cos(a) * s, rnd(0, 3), Math.sin(a) * s, .6, .6, R() < .5 ? 0xbfefff : 0xffffff, 3, 2.5); }
   }
   // 罡气
   if ((L = w.aura) && (cd.aura -= dt) <= 0) {
-    if (L >= 5 && (cd.auraB -= .45) <= 0) { cd.auraB = 2.6 * cm; nova(P.x, P.z, 11.5, dmgOf(28 + 10 * L), 17, 0xffc94a); sfx('fire'); }
-    cd.aura = .45; const rad = auraR(), d = dmgOf(4.5 + 2.8 * L + (L >= 6 ? 6 : 0));
+    const rad = auraR(), d = dmgOf(2 + 3 * L);
+    if (L >= 5 && (cd.auraB -= .45) <= 0) { cd.auraB = 3.2 * cm; nova(P.x, P.z, rad * 1.5, dmgOf(9 + 6 * L), 9, 0xffc94a); sfx('fire'); }
+    cd.aura = .45;
     for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - P.x, dz = e.z - P.z, rr = rad + e.r; if (dx * dx + dz * dz < rr * rr) hurt(e, d, 2.5, P.x, P.z, true); }
   }
   // 剑气纵横
   if ((L = w.qi) && (cd.qi -= dt) <= 0) {
-    cd.qi = [0, 2.1, 2.0, 1.9, 1.7, 1.6, 1.35][L] * cm; const ts = nearest(1, 22);
+    const range = 4.8 + 1.4 * L;
+    cd.qi = [0, 2.1, 2.0, 1.9, 1.7, 1.6, 1.35][L] * cm; const ts = nearest(1, range);
     if (ts.length) {
-      const base = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), cnt = [0, 1, 1, 2, 2, 8, 8][L], wd = [0, 5, 6, 6, 7, 7, 8.5][L]; sfx('qi'); P.atkT = .25;
-      for (let i = 0; i < cnt; i++) { const a = base + (cnt === 1 ? 0 : cnt === 8 ? i * TAU / 8 : (i - (cnt - 1) / 2) * .5), m = qiMesh.find(q => !q.visible); if (m) m.visible = true; G.qis.push({ x: P.x, z: P.z, a, life: 1.1, w: wd, dmg: dmgOf(18 + 9 * L), hit: [], m }); }
-    if (cnt === 8) { ring(P.x, P.z, .5, 9, .45, 0x9ff3ff, 'ring', 1); shake(.2); }
+      const base = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), cnt = [0, 1, 1, 2, 2, 8, 8][L]; sfx('qi'); P.atkT = .25;
+      for (let i = 0; i < cnt; i++) {
+        const a = base + (cnt === 8 ? i * TAU / 8 : (i - (cnt - 1) / 2) * .25), m = qiMesh.find(q => !q.visible);
+        if (m) m.visible = true;
+        G.qis.push({ x: P.x, z: P.z, a, life: range / 25, w: .8 + .85 * L, dmg: dmgOf(2 + 8 * L), maxHits: L === 6 ? 8 : L + 1, hit: [], m });
+      }
+      if (cnt === 8) { ring(P.x, P.z, .5, 4, .45, 0x9ff3ff, 'ring', 1); shake(.2); }
     } else cd.qi = .25;
   }
   for (let i = G.qis.length - 1; i >= 0; i--) {
-    const q = G.qis[i]; q.life -= dt; const sa = Math.sin(q.a), ca = Math.cos(q.a), vx = sa * 25, vz = ca * 25; q.x += vx * dt; q.z += vz * dt;
-    for (const e of G.enemies) { if (e.dead || q.hit.indexOf(e) >= 0) continue; const dx = e.x - q.x, dz = e.z - q.z; if (Math.abs(dx * sa + dz * ca) < 1.1 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) { q.hit.push(e); hurt(e, q.dmg, 13, e.x - vx, e.z - vz); slash(e.x, 1.2, e.z, q.a - PI / 2 + rnd(-.4, .4), 2.6 + e.r, 0xbff6ff); } }
+    const q = G.qis[i], travelTime = Math.min(dt, q.life); q.life -= travelTime;
+    const sa = Math.sin(q.a), ca = Math.cos(q.a), vx = sa * 25, vz = ca * 25; q.x += vx * travelTime; q.z += vz * travelTime;
+    for (const e of G.enemies) { if (e.dead || q.hit.indexOf(e) >= 0) continue; const dx = e.x - q.x, dz = e.z - q.z; if (Math.abs(dx * sa + dz * ca) < .65 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) { q.hit.push(e); hurt(e, q.dmg, 9, e.x - vx, e.z - vz); slash(e.x, 1.2, e.z, q.a - PI / 2 + rnd(-.4, .4), 2.6 + e.r, 0xbff6ff); if (q.hit.length >= q.maxHits) { q.life = 0; break; } } }
     for (let k = 0; k < 2; k++) { const o = rnd(-.5, .5) * q.w; pt(q.x + ca * o, rnd(.6, 1.3), q.z - sa * o, -vx * .12, rnd(0, 1), -vz * .12, .3, .6, 0x9ff3ff, 0, 1); }
-    if (q.m) { q.m.position.set(q.x, 1, q.z); q.m.rotation.y = q.a; q.m.scale.set(q.w * 1.2, 1, q.w * .85); q.m.material.opacity = Math.min(1, q.life * 4); }
+    if (q.m) { q.m.position.set(q.x, 1, q.z); q.m.rotation.y = q.a; q.m.scale.set(q.w * 1.2, 1, 1.5); q.m.material.opacity = Math.min(1, q.life * 10); }
     if (q.life <= 0) { if (q.m) q.m.visible = false; G.qis.splice(i, 1); }
   }
   // 青莲剑阵
   if ((L = w.array) && (cd.array -= dt) <= 0) {
-    cd.array = [0, 7, 6.5, 6.5, 5.8, 5.8, 5][L] * cm; const ts = randomTargets(L >= 6 ? 2 : 1, 13);
-    if (ts.length) { sfx('frost'); ts.forEach(e => { const m = formMesh.find(f => !f.visible); if (m) m.visible = true; G.forms.push({ x: e.x, z: e.z, r: [0, 5, 5, 5.8, 5.8, 6.6, 6.6][L], t: 0, dur: [0, 3, 3.4, 3.4, 3.8, 3.8, 4.2][L], next: .1, gap: L >= 4 ? .15 : .21, dmg: dmgOf(9 + 4.5 * L), m, evo: L >= 5 }); ring(e.x, e.z, .5, 5, .4, 0x7dffb0, 'ring', 1); }); } else cd.array = .4;
+    cd.array = [0, 7, 6.7, 6.4, 5.9, 5.5, 5][L] * cm; const ts = randomTargets(L >= 6 ? 2 : 1, 4.5 + 1.25 * L);
+    if (ts.length) {
+      sfx('frost');
+      for (const e of ts) {
+        const m = formMesh.find(f => !f.visible), r = 1.4 + .75 * L;
+        if (m) m.visible = true;
+        G.forms.push({ x: e.x, z: e.z, r, strikeRadius: .6 + .24 * L, t: 0, dur: 1.5 + .35 * L, next: .1, gap: .44 - .04 * L, dmg: dmgOf(2 + 4 * L), m, evo: L >= 5 });
+        ring(e.x, e.z, .5, r, .4, 0x7dffb0, 'ring', 1);
+      }
+    } else cd.array = .4;
   }
   for (let i = G.forms.length - 1; i >= 0; i--) {
     const f = G.forms[i]; f.t += dt;
-    if ((f.next -= dt) <= 0 && f.t < f.dur) { f.next = f.gap; const a = R() * TAU, d = Math.sqrt(R()) * f.r; G.rains.push({ x: f.x + Math.cos(a) * d, z: f.z + Math.sin(a) * d, t: 0, dmg: f.dmg, rad: 2.2 }); }
+    if ((f.next -= dt) <= 0 && f.t < f.dur) { f.next = f.gap; const a = R() * TAU, d = Math.sqrt(R()) * (f.r - f.strikeRadius); G.rains.push({ x: f.x + Math.cos(a) * d, z: f.z + Math.sin(a) * d, t: 0, dmg: f.dmg, rad: f.strikeRadius }); }
     if (f.m) { const s = f.r * 2.1 * Math.min(1, f.t * 5); f.m.position.set(f.x, .09, f.z); f.m.scale.set(s, 1, s); f.m.rotation.y += dt * 1.6; f.m.material.opacity = .75 * clamp((f.dur + .3 - f.t) * 3, 0, 1); }
-    if (f.evo && f.t >= f.dur - .1) { f.evo = false; G.rains.push({ x: f.x, z: f.z, t: -.15, dmg: f.dmg * 9, rad: f.r * 1.55, big: true }); ring(f.x, f.z, f.r * 1.55, f.r * 1.55, .35, 0x7dffb0, 'tele', .8, 1); }
+    if (f.evo && f.t >= f.dur - .1) { f.evo = false; G.rains.push({ x: f.x, z: f.z, t: -.15, dmg: f.dmg * 3.5, rad: f.r, big: true }); ring(f.x, f.z, f.r, f.r, .35, 0x7dffb0, 'tele', .8, 1); }
     if (f.t >= f.dur + .3) { if (f.m) f.m.visible = false; G.forms.splice(i, 1); }
   }
   for (let i = G.rains.length - 1; i >= 0; i--) {
@@ -1087,42 +1182,70 @@ function updateWeapons(dt) {
   }
   // 太极引
   if ((L = w.taiji) && (cd.taiji -= dt) <= 0) {
-    cd.taiji = [0, 9, 8.5, 8, 7.5, 7, 6][L] * cm; const ts = randomTargets(1, 12);
-    if (ts.length) { const e = ts[0], m = taijiMesh.find(f => !f.visible); if (m) m.visible = true; G.vorts.push({ x: e.x, z: e.z, r: [0, 6, 6.8, 6.8, 7.6, 7.6, 9][L], t: 0, dur: 2.1, tick: 0, dmg: dmgOf(36 + 17 * L), m, evo: L >= 5 }); sfx('vortex'); } else cd.taiji = .4;
+    cd.taiji = [0, 9, 8.5, 8, 7.5, 7, 6][L] * cm; const ts = randomTargets(1, 4.5 + 1.2 * L);
+    if (ts.length) { const e = ts[0], m = taijiMesh.find(f => !f.visible); if (m) m.visible = true; G.vorts.push({ x: e.x, z: e.z, r: [0, 2, 2.6, 3.3, 4.1, 5, 6.2][L], t: 0, dur: 2.1, tick: 0, dmg: dmgOf(6 + 9 * L), m, evo: L >= 5 }); sfx('vortex'); } else cd.taiji = .4;
   }
   for (let i = G.vorts.length - 1; i >= 0; i--) {
     const v = G.vorts[i]; v.t += dt; v.tick -= dt; const tk = v.tick <= 0; if (tk) v.tick = .4;
-    for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - v.x, dz = e.z - v.z, d = Math.hypot(dx, dz); if (d > v.r + e.r) continue; if (e.type !== 'boss' && d > .7) { const pull = 12 * (1 - d / v.r * .5) * dt / (e.elite ? 2 : 1); e.x -= dx / d * pull + dz / d * pull * .5; e.z -= dz / d * pull - dx / d * pull * .5; } if (tk) hurt(e, v.dmg * .1, 0, v.x, v.z, true); }
+    for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - v.x, dz = e.z - v.z, d = Math.hypot(dx, dz); if (d > v.r + e.r) continue; if (e.type !== 'boss' && d > .7) { const pull = (3 + v.r) * (1 - d / v.r * .5) * dt / (e.elite ? 2 : 1); e.x -= dx / d * pull + dz / d * pull * .5; e.z -= dz / d * pull - dx / d * pull * .5; } if (tk) hurt(e, v.dmg * .1, 0, v.x, v.z, true); }
     for (let k = 0; k < 3; k++) { const a = R() * TAU, d = v.r * rnd(.5, 1.05), c = Math.cos(a), s = Math.sin(a); pt(v.x + c * d, rnd(.2, .8), v.z + s * d, -c * 7 - s * 6, rnd(0, 1.5), -s * 7 + c * 6, .5, .55, R() < .5 ? 0xffffff : 0x6f9cff, 0, 1); }
     if (v.m) { const s = v.r * 1.15 * Math.min(1, v.t * 5); v.m.position.set(v.x, .1, v.z); v.m.scale.set(s, 1, s); v.m.rotation.y -= dt * (5 + v.t * 4); v.m.material.opacity = .92; }
     if (v.t >= v.dur) {
-      if (v.m) v.m.visible = false; G.vorts.splice(i, 1); areaHurt(v.x, v.z, v.r * (v.evo ? 1.3 : .8), v.dmg * (v.evo ? 1.5 : 1), 24); if (v.evo) { const x = v.x, z = v.z, r2 = v.r * 2.1, d2 = v.dmg * .7; ring(x, z, .5, v.r * 1.3, .5, 0x1a2450, 'disc', 1); G.later.push({ t: .32, f: () => { nova(x, z, r2, d2, 18, 0xdfe9ff); sfx('thunder'); hitstop(.05); } }); } sfx('fire'); shake(.5); hitstop(.05); G.ab = Math.max(G.ab, .7); G.fovK = Math.max(G.fovK, .4);
-      flash(v.x, 1.5, v.z, v.r * 3.2, 0xbfd8ff, .4); ring(v.x, v.z, .5, v.r * 1.3, .5, 0xffffff, 'ring', 1); ring(v.x, v.z, .5, v.r, .7, 0x6f9cff, 'rune', .8); burst(v.x, .8, v.z, 50, 0xbfd8ff, 16, .8, .7, 6); sparks(v.x, .6, v.z, 26, 0xffffff, 26); scorch(v.x, v.z, v.r * .5);
+      if (v.m) v.m.visible = false; G.vorts.splice(i, 1);
+      areaHurt(v.x, v.z, v.r, v.dmg, v.evo ? 0 : 5);
+      if (v.evo) {
+        const x = v.x, z = v.z, core = v.r * .55, damage = v.dmg * 1.5;
+        ring(x, z, v.r, core, .32, 0x9faaff, 'ring', 1);
+        G.later.push({ t: .32, f: () => { nova(x, z, core, damage, 12, 0xdfe9ff); sfx('thunder'); hitstop(.05); } });
+      }
+      sfx('fire'); shake(.25); hitstop(.04);
+      flash(v.x, 1.5, v.z, v.r * 2.6, 0xbfd8ff, .4); ring(v.x, v.z, .5, v.r, .5, 0xffffff, 'ring', 1); burst(v.x, .8, v.z, 24, 0xbfd8ff, v.r * 2, .65, .7, 6); scorch(v.x, v.z, v.r * .5);
     }
   }
   // 横扫千军
   if ((L = w.tide) && (cd.tide -= dt) <= 0) {
-    cd.tide = [0, 7.5, 7.5, 6.5, 6.5, 5.5, 5][L] * cm; const ts = nearest(1, 30);
-    if (ts.length) { const a0 = Math.atan2(ts[0].x - P.x, ts[0].z - P.z); sfx('qi'); sfx('boss'); shake(.3); P.atkT = .3; for (let k = 0; k < (L >= 6 ? 3 : L >= 5 ? 2 : 1); k++) { const a = a0 + k * (L >= 6 ? PI / 3 : PI / 2); G.tides.push({ x: P.x - Math.sin(a) * 26, z: P.z - Math.cos(a) * 26, a, d: 0, w: [0, 15, 19, 19, 23, 23, 26][L], dmg: dmgOf(24 + 13 * L), hit: [] }); } } else cd.tide = .4;
+    const reach = 4.5 + 1.8 * L, ts = nearest(1, reach);
+    cd.tide = [0, 5.8, 5.5, 5.1, 4.8, 4.5, 4.1][L] * cm;
+    if (ts.length) {
+      const aim = Math.atan2(ts[0].x - P.x, ts[0].z - P.z), lanes = L >= 6 ? 3 : L >= 5 ? 2 : 1;
+      const hit = []; // A cast sweeps each enemy once, including where lanes overlap.
+      sfx('qi'); shake(.08 + .025 * L); P.atkT = .3;
+      for (let k = 0; k < lanes; k++) {
+        const a = aim + (k - (lanes - 1) / 2) * .46;
+        G.tides.push({ x: P.x, z: P.z, a, d: 0, reach, w: 0, maxWidth: 2.4 + 1.15 * L, dmg: dmgOf(5 + 9 * L), hit });
+      }
+    } else cd.tide = .4;
   }
   for (let i = G.tides.length - 1; i >= 0; i--) {
-    const q = G.tides[i], sa = Math.sin(q.a), ca = Math.cos(q.a), mv = 46 * dt; q.x += sa * mv; q.z += ca * mv; q.d += mv;
-    for (const e of G.enemies) { if (e.dead || q.hit.indexOf(e) >= 0) continue; const dx = e.x - q.x, dz = e.z - q.z; if (Math.abs(dx * sa + dz * ca) < 1.6 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) { q.hit.push(e); hurt(e, q.dmg, 20, e.x - sa, e.z - ca); } }
+    const q = G.tides[i], sa = Math.sin(q.a), ca = Math.cos(q.a), mv = Math.min(q.reach - q.d, 20 * dt);
+    q.x += sa * mv; q.z += ca * mv; q.d += mv; q.w = (.35 + .65 * q.d / q.reach) * q.maxWidth;
+    for (const e of G.enemies) { if (e.dead || q.hit.indexOf(e) >= 0) continue; const dx = e.x - q.x, dz = e.z - q.z; if (Math.abs(dx * sa + dz * ca) < .65 + e.r && Math.abs(dx * ca - dz * sa) < q.w / 2 + e.r) { q.hit.push(e); hurt(e, q.dmg, 12, e.x - sa, e.z - ca); } }
     for (let k = 0; k < 6; k++) { const o = rnd(-.5, .5) * q.w; pt(q.x + ca * o, rnd(.6, 1.6), q.z - sa * o, -sa * 8, rnd(0, 1), -ca * 8, .35, .7, R() < .6 ? 0x9ff3ff : 0xffffff, 0, 1); }
-    if (q.d > 54) G.tides.splice(i, 1);
+    if (q.d >= q.reach) G.tides.splice(i, 1);
   }
   // 金钟罩
   if ((L = w.bell)) { const mx = L >= 4 ? 2 : 1; if (P.shield < mx && (cd.bell -= dt) <= 0) { P.shield++; cd.bell = [0, 14, 12.5, 11, 10, 8.5, 7][L] * cm; ring(P.x, P.z, 3.4, 1.4, .4, 0xffd766, 'ring', 1); burst(P.x, 1.2, P.z, 14, 0xffd766, 4, .5, .5, -3); sfx('pick'); }
-    if (L >= 5 && (cd.bellB -= dt) <= 0) { cd.bellB = 5 * cm; sfx('bell'); nova(P.x, P.z, 10, dmgOf(24 + 10 * L), 15, 0xffd766, e => { if (e.type !== 'boss') e.freeze = Math.max(e.freeze, .9); }); G.fovK = Math.max(G.fovK, .3); } }
+    if (L >= 5 && (cd.bellB -= dt) <= 0) { cd.bellB = 5 * cm; sfx('bell'); nova(P.x, P.z, L + .5, dmgOf(10 + 8 * L), 10, 0xffd766, e => { if (e.type !== 'boss') e.freeze = Math.max(e.freeze, .9); }); G.fovK = Math.max(G.fovK, .3); } }
   // 紫电锁链
   if ((L = w.chain) && (cd.chain -= dt) <= 0) {
-    cd.chain = [0, 1.9, 1.8, 1.6, 1.5, 1.35, 1.1][L] * cm; const ts = nearest(1, 13);
+    const reach = 4 + 1.35 * L, jumpReach = 1.6 + .65 * L;
+    cd.chain = [0, 2.1, 1.95, 1.8, 1.65, 1.5, 1.3][L] * cm; const ts = nearest(1, reach);
     if (ts.length) {
-      sfx('zap'); let cur = ts[0], fx = P.x, fz = P.z, d = dmgOf(15 + 6.5 * L); const hitL = [], jumps = [0, 5, 6, 8, 10, 12, 16][L];
+      sfx('zap'); const damage = dmgOf(3 + 7 * L), hitL = [], jumps = [0, 2, 3, 4, 5, 7, 9][L];
+      const maxDistance2 = (reach + jumpReach) ** 2;
+      let cur = ts[0], fx = P.x, fz = P.z, d = damage;
       for (let j = 0; j < jumps && cur; j++) {
-        beam(fx, fz, cur.x, cur.z, 0xc79bff, j ? 1.3 : 1.8); flash(cur.x, 1.2, cur.z, 3.4, 0xc79bff, .16); hitL.push(cur); const cx = cur.x, cz = cur.z; hurt(cur, d, 3, fx, fz); if (L >= 5) { areaHurt(cx, cz, 2.8, d * .55, 5, null, true); ring(cx, cz, .3, 3, .3, 0xc79bff, 'ring', .9); sparks(cx, 1, cz, 5, 0xe0c8ff, 16); } d *= .9; fx = cx; fz = cz;
-        let nx = null, bd = 72; for (const e of G.enemies) { if (e.dead || hitL.indexOf(e) >= 0) continue; const dx = e.x - fx, dz = e.z - fz, dd = dx * dx + dz * dz; if (dd < bd) { bd = dd; nx = e; } } cur = nx;
+        beam(fx, fz, cur.x, cur.z, 0xc79bff, j ? 1.3 : 1.8); flash(cur.x, 1.2, cur.z, 3.4, 0xc79bff, .16); hitL.push(cur);
+        const cx = cur.x, cz = cur.z; hurt(cur, d, 3, fx, fz); d *= .92; fx = cx; fz = cz;
+        let nx = null, bd = jumpReach * jumpReach;
+        for (const e of G.enemies) {
+          if (e.dead || hitL.indexOf(e) >= 0 || (e.x - P.x) ** 2 + (e.z - P.z) ** 2 > maxDistance2) continue;
+          const dx = e.x - fx, dz = e.z - fz, dd = dx * dx + dz * dz;
+          if (dd < bd) { bd = dd; nx = e; }
+        }
+        cur = nx;
       }
+      if (L >= 5) { const r = L === 5 ? 1.6 : 2.2; areaHurt(fx, fz, r, damage * .6, 5, null, true); ring(fx, fz, .3, r, .3, 0xc79bff, 'ring', .9); sparks(fx, 1, fz, 5, 0xe0c8ff, 16); }
       fxLight.position.set(fx, 3, fz); fxLight.color.set(0xc79bff); fxLight.intensity = Math.max(fxLight.intensity, 2);
     } else cd.chain = .25;
   }
@@ -1132,7 +1255,7 @@ const mkPool = (n, f) => { const a = []; for (let i = 0; i < n; i++) { const m =
 const qiMesh = mkPool(26, () => addMat(TX.crescent, 0x9ff3ff, 1)), formMesh = mkPool(4, () => addMat(TX.rune, 0x7dffb0, .7)), taijiMesh = mkPool(3, () => new THREE.MeshBasicMaterial({ map: TX.taiji, transparent: true, depthWrite: false, fog: false }));
 const bellMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16, 0, TAU, 0, PI * .62), new THREE.MeshBasicMaterial({ color: 0xffc94a, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); bellMesh.visible = false; scene.add(bellMesh);
 const bellRing = new THREE.Mesh(flatG, addMat(TX.ring, 0xffd766, .8)); bellRing.visible = false; scene.add(bellRing);
-const auraR = () => [0, 4, 4.7, 4.7, 5.4, 5.4, 7][lv('aura')];
+const auraR = () => .9 + .8 * lv('aura');
 
 /* ---------- 灵气 / 掉落 / 修为 ---------- */
 function updatePickups(dt) {
@@ -1325,9 +1448,9 @@ function draw(dt, now) {
   for (const k in EPOOL) flushInst(EPOOL[k]);
   // swords
   for (const s of G.swords) if (SWORDS.n < 190) setInst(SWORDS, s.x, 1.1, s.z, s.a, 1.25, 1.25, 1.25, 0, t * 14);
-  if (P && lv('ring')) { const L = lv('ring'), wv = G.rwT > 0, cnt = [0, 2, 3, 3, 4, 5, 6][L] * (wv ? 2 : 1), rad = ringRad(L); for (let k = 0; k < cnt; k++) { const a = G.orbA + k / cnt * TAU, x = px + Math.cos(a) * rad, z = pz + Math.sin(a) * rad; setInst(SWORDS, x, 1.15 + Math.sin(t * 3 + k) * .12, z, -a, 1.5, 1.5, 1.5, 0, .5); if (G.state === 'play') { pt(x, 1.15, z, 0, 0, 0, .22, .55, 0xffe9a8, 0, 0); const a2 = a - .12; pt(px + Math.cos(a2) * rad, 1.15, pz + Math.sin(a2) * rad, 0, 0, 0, .16, .4, 0x9ff3ff, 0, 0); } } }
-  for (const r of G.rains) { if (r.t < 0) continue; const rs = r.big ? 4 : 1.6; if (SWORDS.n < 215) setInst(SWORDS, r.x, lerp(r.big ? 8 : 11, r.big ? 2.4 : .7, r.t / .2), r.z, r.x * 7, rs, rs, rs, PI / 2, 0); }
-  for (const q of G.tides) { const n = Math.round(q.w / 1.7), sa = Math.sin(q.a), ca = Math.cos(q.a); for (let k = 0; k < n; k++) { const o = (k / (n - 1) - .5) * q.w, lag = Math.abs(o) * .12; if (SWORDS.n < 215) setInst(SWORDS, q.x + ca * o - sa * lag, 1.3 + Math.sin(t * 9 + k) * .1, q.z - sa * o - ca * lag, q.a, 2.3, 2.3, 2.3, 0, t * 10 + k); } }
+  if (P && lv('ring')) { const L = lv('ring'), cnt = L, rad = ringRad(L); for (let k = 0; k < cnt; k++) { const a = G.orbA + k / cnt * TAU, x = px + Math.cos(a) * rad, z = pz + Math.sin(a) * rad; setInst(SWORDS, x, 1.15 + Math.sin(t * 3 + k) * .12, z, -a, 1.5, 1.5, 1.5, 0, .5); if (G.state === 'play') { pt(x, 1.15, z, 0, 0, 0, .22, .55, 0xffe9a8, 0, 0); const a2 = a - .12; pt(px + Math.cos(a2) * rad, 1.15, pz + Math.sin(a2) * rad, 0, 0, 0, .16, .4, 0x9ff3ff, 0, 0); } } }
+  for (const r of G.rains) { if (r.t < 0) continue; const rs = r.big ? r.rad * .65 : .5 + r.rad * .55; if (SWORDS.n < 215) setInst(SWORDS, r.x, lerp(r.big ? 8 : 11, r.big ? 2.4 : .7, r.t / .2), r.z, r.x * 7, rs, rs, rs, PI / 2, 0); }
+  for (const q of G.tides) { const n = Math.max(2, Math.round(q.maxWidth / 1.4)), sa = Math.sin(q.a), ca = Math.cos(q.a), size = .7 + q.maxWidth * .09; for (let k = 0; k < n; k++) { const o = (k / (n - 1) - .5) * q.w, lag = Math.abs(o) * .08; if (SWORDS.n < 215) setInst(SWORDS, q.x + ca * o - sa * lag, 1.3 + Math.sin(t * 9 + k) * .1, q.z - sa * o - ca * lag, q.a, size, size, size, 0, t * 10 + k); } }
   flushInst(SWORDS);
   // gems
   for (const g of G.gems) { const sc = g.v >= 10 ? 1.7 : g.v >= 3 ? 1.25 : 1; const i = setInst(GEMS, g.x, .55 + Math.sin(g.t * 3) * .14, g.z, g.t * 2.4, sc * .8, sc * 1.2, sc * .8); _col.setHex(g.v >= 10 ? 0xffd766 : g.v >= 3 ? 0xc49cff : 0x6ff5ff); GEMS.m.setColorAt(i, _col); setInst(GGLOW, g.x, .06, g.z, 0, sc * 1.7, 1, sc * 1.7); GGLOW.m.setColorAt(i, _col); }
